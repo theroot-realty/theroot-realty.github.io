@@ -8,12 +8,12 @@
  *   - fin.land 목록 API 는 브라우저 앱 전용(교차 출처 CORS 미허용)이라 페이지에서 실시간 호출하지 않는다.
  *     매물 갱신은 scripts/fetch_naver_listings.py 로 data/listings.json 을 새로 만들어 배포한다.
  *
- * 페이지 구분: window.RUT_COMPLEX = 'lotte' | 'winners' (lotte.html / winners.html 에서 지정)
+ * 페이지 구분: window.RUT_COMPLEX = 'lotte' | 'winners' | 'hoban'
+ *   (lotte.html / winners.html / hoban.html 에서 지정)
  */
 (function () {
   'use strict';
 
-  var KEY = window.RUT_COMPLEX === 'winners' ? 'winners' : 'lotte';
   var DATA_URL = 'data/listings.json';
   var DETAIL_URL = 'https://fin.land.naver.com/articles/{id}';
 
@@ -32,8 +32,16 @@
         { code: '167439', label: '2단지' },
         { code: '167918', label: '오피스텔' }
       ]
+    },
+    hoban: {
+      name: '인천연희공원 호반써밋 파크에디션',
+      units: [
+        { code: '159659', label: '아파트' }
+      ]
     }
   };
+
+  var KEY = META[window.RUT_COMPLEX] ? window.RUT_COMPLEX : 'lotte';
 
   var DEALS = [
     { key: 'all', label: '전체' },
@@ -103,6 +111,11 @@
   function renderUnitTabs() {
     var wrap = $('unitTabs');
     wrap.innerHTML = '';
+    // 단지가 하나뿐인 복합(연희호반 등)은 단지 선택 탭을 숨긴다
+    if (META[KEY].units.length < 2) {
+      wrap.style.display = 'none';
+      return;
+    }
     var dealFiltered = base.filter(function (l) {
       return state.deal === 'all' || l.deal === state.deal;
     });
@@ -179,7 +192,8 @@
 
     var top = make('div', 'card-top');
     top.appendChild(make('span', 'badge ' + (DEAL_CLASS[item.deal] || 'deal-sale'), item.deal));
-    var unitBits = [item.unitLabel, item.propertyType].filter(Boolean);
+    var unitLabel = item.unitLabel === item.propertyType ? null : item.unitLabel;
+    var unitBits = [unitLabel, item.propertyType].filter(Boolean);
     top.appendChild(make('span', 'card-unit', unitBits.join(' · ')));
     if (item.listedAt) top.appendChild(make('span', 'card-date', formatDate(item.listedAt)));
     a.appendChild(top);
@@ -224,15 +238,25 @@
     renderUnitTabs();
     renderDealTabs();
 
-    var filtered = base.filter(function (l) {
-      return (state.unit === 'all' || l.unit === state.unit) &&
-             (state.deal === 'all' || l.deal === state.deal);
-    });
-
     var list = $('list');
     var stateBox = $('stateBox');
     list.innerHTML = '';
     stateBox.hidden = true;
+
+    // 아직 등록된 루트 매물이 없는 단지: 깔끔한 안내 + 하단 전화 버튼
+    if (base.length === 0) {
+      var nav = document.querySelector('.filters');
+      if (nav) nav.style.display = 'none';
+      $('listLabel').textContent = '전체 매물';
+      $('listCountNum').textContent = '0건';
+      showState('현재 등록 준비 중인 매물입니다.', '전화 문의 시 빠른 안내 도와드리겠습니다.');
+      return;
+    }
+
+    var filtered = base.filter(function (l) {
+      return (state.unit === 'all' || l.unit === state.unit) &&
+             (state.deal === 'all' || l.deal === state.deal);
+    });
 
     if (filtered.length === 0) {
       list.hidden = true;
@@ -264,9 +288,7 @@
         return res.json();
       })
       .then(function (data) {
-        var rows = (data.listings || []).filter(function (l) { return l.complex === KEY; });
-        if (!rows.length) throw new Error('empty snapshot');
-        base = rows;
+        base = (data.listings || []).filter(function (l) { return l.complex === KEY; });
         snapshotStamp = formatStamp(data.generatedAt);
         return true;
       })

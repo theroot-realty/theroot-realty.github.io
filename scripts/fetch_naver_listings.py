@@ -8,6 +8,8 @@
              177777 (1단지) / 179961 (2단지)
   winners  : 제일풍경채 계양 위너스카이
              167438 (1단지) / 167439 (2단지) / 167918 (1단지 오피스텔)
+  hoban    : 인천연희공원 호반써밋 파크에디션 (네이버 단지명: 인천연희공원호반써밋파크에디션)
+             159659 (아파트 단일 단지, 1,370세대)
 
 데이터 출처
   네이버 부동산 중개사 상세 페이지
@@ -64,6 +66,13 @@ COMPLEXES = {
             {"code": "167918", "label": "오피스텔", "name": "제일풍경채계양위너스카이1단지(오피스텔)"},
         ],
     },
+    "hoban": {
+        "name": "인천연희공원 호반써밋 파크에디션",
+        "short": "연희호반",
+        "units": [
+            {"code": "159659", "label": "아파트", "name": "인천연희공원호반써밋파크에디션"},
+        ],
+    },
 }
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,7 +82,7 @@ OUT_PATH = ROOT / "data" / "listings.json"
 # ---------- 단지 매칭 ----------
 
 def match_unit(name: str, property_type: str) -> tuple[str, dict] | None:
-    """카드의 단지명(예: '계양롯데캐슬파크시티1단지 1003동')을 대상 5개 단지로 매핑."""
+    """카드의 단지명(예: '계양롯데캐슬파크시티1단지 1003동')을 대상 단지(lotte·winners·hoban)로 매핑."""
     for key, conf in COMPLEXES.items():
         for unit in conf["units"]:
             base = unit["name"].replace("(오피스텔)", "")
@@ -139,7 +148,7 @@ def to_listing(fields: list[str]) -> dict | None:
 
     matched = match_unit(name, ptype)
     if not matched:
-        return None  # 5개 대상 단지 외 매물은 제외
+        return None  # 대상 단지(lotte·winners·hoban) 외 매물은 제외
     complex_key, unit = matched
 
     dong = name[len(unit["name"].replace("(오피스텔)", "")):].strip() if name.startswith(

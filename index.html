@@ -527,6 +527,12 @@
       white-space: nowrap;
     }
 
+    /* 긴 단지명(연희공원 호반써밋 파크에디션 등)은 한 줄에 들어가도록 1px 축소 */
+    .cx-title--long {
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
     .cx-sub {
       display: block;
       margin-top: 2px;
@@ -674,6 +680,7 @@
       .hero-logo { width: 118px; }
       .hero h1 { font-size: 15.5px; }
       .cx-title { font-size: 13.5px; }
+      .cx-title--long { font-size: 12.5px; }
     }
 
     @media (max-width: 339px) {
@@ -744,7 +751,7 @@
               <span class="cx-body">
                 <span class="cx-tag">단지 전용 탭</span>
                 <span class="cx-title">계양 롯데캐슬 파크시티 매물 보기</span>
-                <span class="cx-sub">1·2단지 · 루트 매물 133건만 보기</span>
+                <span class="cx-sub">1·2단지 · 루트 매물 142건만 보기</span>
               </span>
               <span class="cx-arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -764,6 +771,25 @@
                 <span class="cx-tag">단지 전용 탭</span>
                 <span class="cx-title">제일풍경채 계양 위너스카이 매물 보기</span>
                 <span class="cx-sub">1·2단지·오피스텔 · 루트 매물 11건만 보기</span>
+              </span>
+              <span class="cx-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 6 6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+
+          <!-- [단지 카드] 인천연희공원 호반써밋 파크에디션 -->
+          <li>
+            <a class="cx" href="hoban.html" aria-label="인천연희공원 호반써밋 파크에디션 매물 보기">
+              <span class="cx-icon" aria-hidden="true">
+                <img src="logo_rut_mark_dark.png" width="849" height="311" alt="">
+              </span>
+              <span class="cx-body">
+                <span class="cx-tag">단지 전용 탭</span>
+                <span class="cx-title cx-title--long">연희공원 호반써밋 파크에디션 매물 보기</span>
+                <span class="cx-sub">아파트 · 루트 매물 3건만 보기</span>
               </span>
               <span class="cx-arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
