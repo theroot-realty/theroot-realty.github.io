@@ -176,36 +176,13 @@
     }
 
     .hero h1 {
-      font-size: 21px;
+      max-width: 100%;
+      font-size: 18.5px;
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.34;
       letter-spacing: -0.02em;
       color: #FFFFFF;
-    }
-
-    .hero-role {
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 4px 8px;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #B9C8D3;
-      font-weight: 500;
-    }
-
-    .hero-role strong {
-      color: #F7F5EF;
-      font-weight: 700;
-    }
-
-    .hero-role .dot {
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: rgba(191, 165, 91, 0.9);
+      text-wrap: balance;
     }
 
     .hero-services {
@@ -253,88 +230,59 @@
       padding: 18px 18px 0;
     }
 
-    /* 핵심 CTA 2열 */
-    .cta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    /* 사무실 전화 상담 CTA: 골드 1열 풀와이드 */
     .cta {
       position: relative;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
       min-width: 0;
-      min-height: 94px;
-      padding: 15px 12px 14px;
+      padding: 17px 20px;
       border-radius: var(--radius-md);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      color: var(--navy-900);
+      background: linear-gradient(155deg, #DAC78C 0%, #BFA55B 52%, #A88E45 100%);
+      box-shadow: 0 12px 24px rgba(17, 43, 60, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .cta:active { transform: scale(0.98); }
 
-    .cta-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .cta-icon {
-      width: 30px;
-      height: 30px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-    }
-
-    .cta-icon svg { width: 15px; height: 15px; }
-
-    .cta-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: -0.005em;
-    }
-
-    .cta-num {
-      margin-top: 11px;
-      max-width: 100%;
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    /* 직통 전화: 골드 포인트 CTA */
-    .cta--call {
-      color: var(--navy-900);
-      background: linear-gradient(155deg, #DAC78C 0%, #BFA55B 52%, #A88E45 100%);
-      box-shadow: 0 12px 24px rgba(17, 43, 60, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.38);
-    }
-
-    .cta--call .cta-icon {
       background: rgba(17, 43, 60, 0.14);
       color: var(--navy-900);
     }
 
-    .cta--call .cta-label { color: rgba(17, 43, 60, 0.80); }
+    .cta-icon svg { width: 22px; height: 22px; }
 
-    /* 사무실 전화: 화이트 카드 */
-    .cta--office {
-      color: var(--navy-900);
-      background: var(--card);
-      border: 1px solid #DCE3E9;
-      box-shadow: var(--shadow-card);
+    .cta-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
 
-    .cta--office .cta-icon {
-      background: var(--gold-100);
-      color: var(--navy-900);
+    .cta-label {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.005em;
+      color: rgba(17, 43, 60, 0.80);
     }
 
-    .cta--office .cta-label { color: var(--muted); }
+    .cta-num {
+      margin-top: 4px;
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
 
     /* 대표 하이라이트 카드 */
     .highlight {
@@ -416,30 +364,10 @@
 
     .highlight:hover .hl-arrow { transform: translate(2px, -2px); }
 
-    .hl-kicker {
-      position: relative;
-      z-index: 1;
-      margin-top: 18px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--gold-bright);
-    }
-
-    .hl-kicker .bar {
-      width: 14px;
-      height: 2px;
-      border-radius: 2px;
-      background: var(--gold);
-    }
-
     .highlight h2 {
       position: relative;
       z-index: 1;
-      margin-top: 7px;
+      margin-top: 18px;
       font-size: 22px;
       font-weight: 800;
       line-height: 1.3;
@@ -616,17 +544,15 @@
 
     /* 좁은 화면 보정 (≤ 374px / ≤ 339px) */
     @media (max-width: 374px) {
-      .cta { padding-left: 11px; padding-right: 11px; }
-      .cta-num { font-size: 15.5px; }
       .hero-logo { width: 158px; }
+      .hero h1 { font-size: 17.5px; }
     }
 
     @media (max-width: 339px) {
-      .hero h1 { font-size: 19px; }
-      .hero-role { flex-direction: column; align-items: flex-start; gap: 1px; }
-      .hero-role .dot { display: none; }
-      .cta { padding-left: 10px; padding-right: 10px; }
-      .cta-num { font-size: 13.5px; letter-spacing: -0.035em; }
+      .hero h1 { font-size: 16.5px; }
+      .cta { gap: 12px; padding: 15px 16px; }
+      .cta-icon { width: 42px; height: 42px; }
+      .cta-num { font-size: 21px; }
       .highlight h2 { font-size: 20px; }
     }
   </style>
@@ -639,12 +565,7 @@
       <div class="hero-top">
         <img class="hero-logo" src="logo_rut_dark.png" width="865" height="487" alt="루트부동산 RÜT Real Estate Agent 로고">
         <div class="hero-rule" aria-hidden="true"></div>
-        <h1>더루트공인중개사사무소</h1>
-        <p class="hero-role">
-          <strong>최욱 대표공인중개사</strong>
-          <span class="dot" aria-hidden="true"></span>
-          <span>검단·계양 아파트·분양권 전문</span>
-        </p>
+        <h1>인천신축아파트 분양권전문 중개사무소</h1>
       </div>
 
       <div class="hero-services" role="list" aria-label="전문 분야">
@@ -659,35 +580,18 @@
     <!-- ===== 본문 ===== -->
     <main>
 
-      <!-- 핵심 CTA -->
-      <div class="cta-grid">
-        <a class="cta cta--call" href="tel:01066006816" aria-label="전화 상담, 직통 010-6600-6816">
-          <span class="cta-top">
-            <span class="cta-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21.5 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.8 1.7h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.4a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" transform="translate(0 1)"/>
-              </svg>
-            </span>
-            <span class="cta-label">전화 상담</span>
-          </span>
-          <span class="cta-num">010-6600-6816</span>
-        </a>
-
-        <a class="cta cta--office" href="tel:0327248454" aria-label="사무실 연결, 대표번호 032-724-8454">
-          <span class="cta-top">
-            <span class="cta-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 21V5.5a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 15 5.5V21"/>
-                <path d="M15 10h3.5A1.5 1.5 0 0 1 20 11.5V21"/>
-                <path d="M2.5 21h19"/>
-                <path d="M7.5 8h1.5M11 8h1.5M7.5 11.5h1.5M11 11.5h1.5M7.5 15h1.5M11 15h1.5M9.5 21v-2.5h2V21"/>
-              </svg>
-            </span>
-            <span class="cta-label">사무실 연결</span>
-          </span>
+      <!-- 사무실 전화 상담 CTA -->
+      <a class="cta" href="tel:0327248454" aria-label="사무실 전화 상담, 대표번호 032-724-8454">
+        <span class="cta-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.8 1.7h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.4a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" transform="translate(0 1)"/>
+          </svg>
+        </span>
+        <span class="cta-text">
+          <span class="cta-label">사무실 전화 상담</span>
           <span class="cta-num">032-724-8454</span>
-        </a>
-      </div>
+        </span>
+      </a>
 
       <!-- 대표 하이라이트 카드 -->
       <a class="highlight" href="https://fin.land.naver.com/realtor/choiuk144" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산 매물 보기 (새 창)">
@@ -715,7 +619,6 @@
           </span>
         </div>
 
-        <p class="hl-kicker"><span class="bar" aria-hidden="true"></span>루트 대표 링크</p>
         <h2>네이버 부동산 매물 보기</h2>
         <p class="hl-desc">더루트가 등록한 아파트 매물과 시세를 바로 확인해 보세요.</p>
 
