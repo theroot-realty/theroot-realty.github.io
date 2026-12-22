@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>더루트공인중개사사무소 | 루트부동산 공식 링크</title>
+  <meta name="description" content="검단·계양 아파트 매매·전세·분양권 전문, 더루트공인중개사사무소 최욱 대표공인중개사. 네이버 부동산 매물, 유튜브 랜선집구경, 네이버 블로그, 스레드 바로가기.">
+  <meta name="theme-color" content="#112B3C">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- 웹폰트: Pretendard(jsDelivr) + Noto Sans KR(Google Fonts), 미로딩 시 시스템 폰트로 폴백 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+
+  <style>
+    :root {
+      /* 브랜드 컬러: 딥 네이비(#112B3C) + 골드(#BFA55B) */
+      --navy-950: #0C2030;
+      --navy-900: #112B3C;
+      --navy-800: #173A4F;
+      --navy-700: #1F4C66;
+      --gold: #BFA55B;
+      --gold-bright: #D8C48A;
+      --gold-deep: #9C833D;
+      --gold-100: #F3EDDC;
+      --gold-050: #F8F5EC;
+      --cream: #FAFAF8;
+      --card: #FFFFFF;
+      --line: #E3E8EC;
+      --ink: #14222E;
+      --muted: #5A6B78;
+      --soft: #6E7D8A;
+      --radius-lg: 24px;
+      --radius-md: 20px;
+      --shadow-card: 0 8px 22px rgba(17, 43, 60, 0.07);
+      --shadow-strong: 0 16px 34px rgba(17, 43, 60, 0.30);
+      --font: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont,
+              "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, "Noto Sans CJK KR", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: #EAE7DE;
+      background-image: radial-gradient(rgba(17, 43, 60, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    svg { display: block; flex: none; }
+    img { display: block; }
+
+    /* ---------- 페이지 프레임 (최대 440px 중앙 정렬) ---------- */
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--cream);
+      overflow: hidden;
+      box-shadow: 0 0 70px rgba(17, 43, 60, 0.14);
+    }
+
+    /* ---------- 상단 헤더 ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: calc(30px + env(safe-area-inset-top)) 22px 28px;
+      color: #F7F5EF;
+      background:
+        radial-gradient(95% 72% at 50% 0%, rgba(191, 165, 91, 0.18) 0%, rgba(191, 165, 91, 0.05) 44%, transparent 70%),
+        linear-gradient(165deg, #0C2131 0%, #112B3C 52%, #173C52 100%);
+      border-radius: 0 0 30px 30px;
+    }
+
+    /* 로고 뒤 은은한 골드 링 */
+    .hero::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -154px;
+      width: 360px;
+      height: 360px;
+      margin-left: -180px;
+      border-radius: 50%;
+      border: 1px solid rgba(191, 165, 91, 0.16);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -92px;
+      width: 236px;
+      height: 236px;
+      margin-left: -118px;
+      border-radius: 50%;
+      border: 1px solid rgba(191, 165, 91, 0.12);
+      pointer-events: none;
+    }
+
+    /* 히어로 하단 얇은 골드 포인트 라인 */
+    .hero-trim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg,
+        rgba(191, 165, 91, 0) 0%,
+        rgba(191, 165, 91, 0.85) 20%,
+        #E9D9A8 50%,
+        rgba(191, 165, 91, 0.85) 80%,
+        rgba(191, 165, 91, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-logo {
+      width: 178px;
+      height: auto;
+      max-width: 62%;
+      margin-top: 2px;
+    }
+
+    .hero-rule {
+      position: relative;
+      width: 100%;
+      max-width: 232px;
+      height: 1px;
+      margin: 17px auto 15px;
+      background: linear-gradient(90deg,
+        rgba(191, 165, 91, 0) 0%,
+        rgba(191, 165, 91, 0.72) 50%,
+        rgba(191, 165, 91, 0) 100%);
+    }
+
+    .hero-rule::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      transform: rotate(45deg);
+      border-radius: 1px;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(17, 43, 60, 1);
+    }
+
+    .hero h1 {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .hero-role {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #B9C8D3;
+      font-weight: 500;
+    }
+
+    .hero-role strong {
+      color: #F7F5EF;
+      font-weight: 700;
+    }
+
+    .hero-role .dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(191, 165, 91, 0.9);
+    }
+
+    .hero-services {
+      position: relative;
+      z-index: 1;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(191, 165, 91, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .svc-label {
+      margin-right: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      line-height: 1.4;
+    }
+
+    .svc-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(191, 165, 91, 0.10);
+      border: 1px solid rgba(191, 165, 91, 0.34);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: #F4F0E4;
+      white-space: nowrap;
+    }
+
+    /* ---------- 본문 ---------- */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px 18px 0;
+    }
+
+    /* 핵심 CTA 2열 */
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cta {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      min-height: 94px;
+      padding: 15px 12px 14px;
+      border-radius: var(--radius-md);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cta:active { transform: scale(0.98); }
+
+    .cta-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cta-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    .cta-icon svg { width: 15px; height: 15px; }
+
+    .cta-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+    }
+
+    .cta-num {
+      margin-top: 11px;
+      max-width: 100%;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 직통 전화: 골드 포인트 CTA */
+    .cta--call {
+      color: var(--navy-900);
+      background: linear-gradient(155deg, #DAC78C 0%, #BFA55B 52%, #A88E45 100%);
+      box-shadow: 0 12px 24px rgba(17, 43, 60, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    .cta--call .cta-icon {
+      background: rgba(17, 43, 60, 0.14);
+      color: var(--navy-900);
+    }
+
+    .cta--call .cta-label { color: rgba(17, 43, 60, 0.80); }
+
+    /* 사무실 전화: 화이트 카드 */
+    .cta--office {
+      color: var(--navy-900);
+      background: var(--card);
+      border: 1px solid #DCE3E9;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cta--office .cta-icon {
+      background: var(--gold-100);
+      color: var(--navy-900);
+    }
+
+    .cta--office .cta-label { color: var(--muted); }
+
+    /* 대표 하이라이트 카드 */
+    .highlight {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      padding: 22px 20px 18px;
+      border-radius: var(--radius-lg);
+      color: #FFFFFF;
+      background:
+        radial-gradient(120% 130% at 100% 0%, rgba(191, 165, 91, 0.42) 0%, rgba(191, 165, 91, 0.10) 46%, transparent 70%),
+        linear-gradient(150deg, #183F56 0%, #112B3C 58%, #0C2030 100%);
+      box-shadow: var(--shadow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .highlight:active {
+      transform: scale(0.988);
+      box-shadow: 0 10px 22px rgba(17, 43, 60, 0.26);
+    }
+
+    .highlight::before {
+      content: "";
+      position: absolute;
+      right: -46px;
+      top: -56px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 1px solid rgba(191, 165, 91, 0.22);
+      pointer-events: none;
+    }
+
+    .hl-watermark {
+      position: absolute;
+      right: -12px;
+      bottom: -18px;
+      width: 170px;
+      height: 170px;
+      color: #E9D9A8;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+
+    .hl-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .hl-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(191, 165, 91, 0.14);
+      border: 1px solid rgba(191, 165, 91, 0.30);
+      color: #F4F0E4;
+    }
+
+    .hl-icon svg { width: 23px; height: 23px; }
+
+    .hl-arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: var(--navy-900);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease;
+    }
+
+    .hl-arrow svg { width: 18px; height: 18px; }
+
+    .highlight:hover .hl-arrow { transform: translate(2px, -2px); }
+
+    .hl-kicker {
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+    }
+
+    .hl-kicker .bar {
+      width: 14px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold);
+    }
+
+    .highlight h2 {
+      position: relative;
+      z-index: 1;
+      margin-top: 7px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .hl-desc {
+      position: relative;
+      z-index: 1;
+      margin-top: 5px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(221, 231, 239, 0.82);
+      font-weight: 400;
+    }
+
+    .hl-foot {
+      position: relative;
+      z-index: 1;
+      margin-top: 17px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(191, 165, 91, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      letter-spacing: 0.005em;
+      color: rgba(221, 231, 239, 0.64);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hl-foot svg { width: 13px; height: 13px; color: var(--gold-bright); }
+
+    /* 섹션 라벨 */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px 0;
+    }
+
+    .section-head h3 {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      color: var(--navy-900);
+    }
+
+    .section-head span {
+      font-size: 11.5px;
+      color: var(--soft);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    /* 채널 리스트 카드 */
+    .channels {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .channels li + li { border-top: 1px solid #EDF0F3; }
+
+    .ch {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 15px;
+      transition: background-color 0.18s ease;
+    }
+
+    .ch:active { background: #F7F3E8; }
+
+    .ch-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--gold-050);
+      border: 1px solid #ECE4CF;
+      color: var(--navy-900);
+    }
+
+    .ch-icon svg { width: 22px; height: 22px; }
+
+    .ch-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ch-title {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .ch-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ch-chevron {
+      width: 18px;
+      height: 18px;
+      color: #AEB9C3;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .ch:hover .ch-chevron { transform: translateX(2px); color: var(--gold-deep); }
+
+    /* ---------- 푸터 ---------- */
+    footer {
+      padding: 26px 20px calc(30px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+
+    .foot-mark {
+      width: 44px;
+      height: 2px;
+      border-radius: 2px;
+      margin: 0 auto 14px;
+      background: linear-gradient(90deg,
+        rgba(191, 165, 91, 0) 0%,
+        var(--gold) 30%,
+        #E5D5A2 70%,
+        rgba(191, 165, 91, 0) 100%);
+    }
+
+    .foot-main {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #384754;
+      letter-spacing: -0.005em;
+      line-height: 1.6;
+    }
+
+    .foot-main .sep { color: var(--gold-deep); margin: 0 5px; }
+
+    .foot-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--soft);
+      line-height: 1.6;
+    }
+
+    /* 포커스 접근성 */
+    a:focus-visible {
+      outline: 3px solid rgba(17, 43, 60, 0.55);
+      outline-offset: 3px;
+    }
+
+    .highlight:focus-visible { outline-color: rgba(191, 165, 91, 0.85); outline-offset: 3px; border-radius: var(--radius-lg); }
+
+    /* 모션 최소화 설정 존중 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    /* 좁은 화면 보정 (≤ 374px / ≤ 339px) */
+    @media (max-width: 374px) {
+      .cta { padding-left: 11px; padding-right: 11px; }
+      .cta-num { font-size: 15.5px; }
+      .hero-logo { width: 158px; }
+    }
+
+    @media (max-width: 339px) {
+      .hero h1 { font-size: 19px; }
+      .hero-role { flex-direction: column; align-items: flex-start; gap: 1px; }
+      .hero-role .dot { display: none; }
+      .cta { padding-left: 10px; padding-right: 10px; }
+      .cta-num { font-size: 13.5px; letter-spacing: -0.035em; }
+      .highlight h2 { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== 상단 헤더 ===== -->
+    <header class="hero">
+      <div class="hero-top">
+        <img class="hero-logo" src="logo_rut_dark.png" width="865" height="487" alt="루트부동산 RÜT Real Estate Agent 로고">
+        <div class="hero-rule" aria-hidden="true"></div>
+        <h1>더루트공인중개사사무소</h1>
+        <p class="hero-role">
+          <strong>최욱 대표공인중개사</strong>
+          <span class="dot" aria-hidden="true"></span>
+          <span>검단·계양 아파트·분양권 전문</span>
+        </p>
+      </div>
+
+      <div class="hero-services" role="list" aria-label="전문 분야">
+        <span class="svc-label">전문 분야</span>
+        <span class="svc-chip" role="listitem">아파트 매매</span>
+        <span class="svc-chip" role="listitem">전세</span>
+        <span class="svc-chip" role="listitem">분양권</span>
+      </div>
+      <span class="hero-trim" aria-hidden="true"></span>
+    </header>
+
+    <!-- ===== 본문 ===== -->
+    <main>
+
+      <!-- 핵심 CTA -->
+      <div class="cta-grid">
+        <a class="cta cta--call" href="tel:01066006816" aria-label="전화 상담, 직통 010-6600-6816">
+          <span class="cta-top">
+            <span class="cta-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.5 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.8 1.7h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.4a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" transform="translate(0 1)"/>
+              </svg>
+            </span>
+            <span class="cta-label">전화 상담</span>
+          </span>
+          <span class="cta-num">010-6600-6816</span>
+        </a>
+
+        <a class="cta cta--office" href="tel:0327248454" aria-label="사무실 연결, 대표번호 032-724-8454">
+          <span class="cta-top">
+            <span class="cta-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 21V5.5a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 15 5.5V21"/>
+                <path d="M15 10h3.5A1.5 1.5 0 0 1 20 11.5V21"/>
+                <path d="M2.5 21h19"/>
+                <path d="M7.5 8h1.5M11 8h1.5M7.5 11.5h1.5M11 11.5h1.5M7.5 15h1.5M11 15h1.5M9.5 21v-2.5h2V21"/>
+              </svg>
+            </span>
+            <span class="cta-label">사무실 연결</span>
+          </span>
+          <span class="cta-num">032-724-8454</span>
+        </a>
+      </div>
+
+      <!-- 대표 하이라이트 카드 -->
+      <a class="highlight" href="https://fin.land.naver.com/realtor/choiuk144" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산 매물 보기 (새 창)">
+        <svg class="hl-watermark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M7.5 19.5 L20 8.5 L32.5 19.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 15.5 V26.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M20 21.5 C17 23.4 15 25.8 14 29.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M20 21.5 C23 23.4 25 25.8 26 29.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="hl-head">
+          <span class="hl-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 10.5 12 3.5l8.5 7"/>
+              <path d="M5.5 9.5V20h13V9.5"/>
+              <path d="M9 20v-5.5h6V20"/>
+              <path d="M9 11h.01M12 11h.01M15 11h.01"/>
+            </svg>
+          </span>
+          <span class="hl-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7"/>
+              <path d="M8.5 7H17v8.5"/>
+            </svg>
+          </span>
+        </div>
+
+        <p class="hl-kicker"><span class="bar" aria-hidden="true"></span>루트 대표 링크</p>
+        <h2>네이버 부동산 매물 보기</h2>
+        <p class="hl-desc">더루트가 등록한 아파트 매물과 시세를 바로 확인해 보세요.</p>
+
+        <p class="hl-foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l2.5-2.5a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4"/>
+            <path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-2.5 2.5a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"/>
+          </svg>
+          <span>fin.land.naver.com/realtor/choiuk144</span>
+        </p>
+      </a>
+
+      <!-- 채널 리스트 -->
+      <div class="section-head">
+        <h3>루트 공식 채널</h3>
+        <span>유튜브 · 블로그 · 스레드</span>
+      </div>
+
+      <ul class="channels">
+        <li>
+          <a class="ch" href="https://www.youtube.com/@root_realty" target="_blank" rel="noopener noreferrer" aria-label="유튜브 랜선집구경 @root_realty (새 창)">
+            <span class="ch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M21.6 7.3a2.7 2.7 0 0 0-1.9-1.9C18 4.9 12 4.9 12 4.9s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.3 28.2 28.2 0 0 0 2 12a28.2 28.2 0 0 0 .4 4.7 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.2 28.2 0 0 0 22 12a28.2 28.2 0 0 0-.4-4.7Z" fill="currentColor"/>
+                <path d="M10 15.2 15.2 12 10 8.8v6.4Z" fill="#FFFFFF"/>
+              </svg>
+            </span>
+            <span class="ch-body">
+              <span class="ch-title">유튜브 랜선집구경</span>
+              <span class="ch-sub">@root_realty · 영상으로 집 구경</span>
+            </span>
+            <svg class="ch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 6 6 6-6 6"/>
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a class="ch" href="https://youtube.com/shorts/pNi8C4Y1AHM?feature=share" target="_blank" rel="noopener noreferrer" aria-label="루트부동산 방문안내 영상 (새 창)">
+            <span class="ch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21.5s7-5.9 7-11.3a7 7 0 1 0-14 0c0 5.4 7 11.3 7 11.3Z"/>
+                <circle cx="12" cy="10.2" r="2.6"/>
+              </svg>
+            </span>
+            <span class="ch-body">
+              <span class="ch-title">루트부동산 방문안내 영상</span>
+              <span class="ch-sub">오시는 길을 영상으로 확인</span>
+            </span>
+            <svg class="ch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 6 6 6-6 6"/>
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a class="ch" href="https://blog.naver.com/ukey07" target="_blank" rel="noopener noreferrer" aria-label="네이버 공식 블로그 여기는루트부동산입니다 (새 창)">
+            <span class="ch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z"/>
+                <path d="m13.5 7.5 3 3"/>
+                <path d="M13 20h7"/>
+              </svg>
+            </span>
+            <span class="ch-body">
+              <span class="ch-title">네이버 공식 블로그</span>
+              <span class="ch-sub">여기는루트부동산입니다</span>
+            </span>
+            <svg class="ch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 6 6 6-6 6"/>
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a class="ch" href="https://www.threads.net/@root.real" target="_blank" rel="noopener noreferrer" aria-label="스레드 @root.real (새 창)">
+            <span class="ch-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M16 8v5a2.5 2.5 0 0 0 5 0v-1a9 9 0 1 0-3.6 7.2"/>
+              </svg>
+            </span>
+            <span class="ch-body">
+              <span class="ch-title">스레드 @root.real</span>
+              <span class="ch-sub">짧고 빠른 루트부동산 소식</span>
+            </span>
+            <svg class="ch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 6 6 6-6 6"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </main>
+
+    <!-- ===== 푸터 ===== -->
+    <footer>
+      <div class="foot-mark" aria-hidden="true"></div>
+      <p class="foot-main">더루트공인중개사사무소<span class="sep" aria-hidden="true">·</span>032-724-8454</p>
+      <p class="foot-sub">최욱 대표공인중개사 · 검단·계양 아파트 매매·전세·분양권</p>
+    </footer>
+  </div>
+</body>
+</html>
