@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>fin.land CORS check (임시)</title></head>
+<body>
+<h1>fin.land CORS check (임시 페이지)</h1>
+<pre id="out">checking...</pre>
+<script>
+(async function () {
+  var out = document.getElementById('out');
+  var lines = [];
+  try {
+    var r = await fetch('https://fin.land.naver.com/front-api/v1/realtor/info?realtorId=choiuk144', { headers: { Accept: 'application/json' } });
+    lines.push('GET info: OK status=' + r.status + ' type=' + r.type);
+    var t = await r.text();
+    lines.push('body head: ' + t.slice(0, 120));
+  } catch (e) {
+    lines.push('GET info: BLOCKED ' + e.name + ': ' + e.message);
+  }
+  try {
+    var r2 = await fetch('https://fin.land.naver.com/front-api/v1/realtor/articles', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ realtorId: 'choiuk144', size: 5 })
+    });
+    lines.push('POST articles: OK status=' + r2.status + ' type=' + r2.type);
+  } catch (e2) {
+    lines.push('POST articles: BLOCKED ' + e2.name + ': ' + e2.message);
+  }
+  out.textContent = lines.join('\n');
+  document.title = 'CORS check done';
+})();
+</script>
+</body>
+</html>

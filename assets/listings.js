@@ -1,11 +1,12 @@
 /* 루트부동산 단지별 전용 매물 페이지 스크립트
  *
- * 데이터 흐름
- *   1) 먼저 정적 스냅샷 data/listings.json 을 읽어 즉시 화면에 표시 (빠른 첫 화면 · 폴백)
- *   2) 이어서 아실 회원 매물 API(realty.asil.kr/api_asil/data_sale_of_member.aspx)를
- *      단지별로 순차 호출해 실시간 매물을 확인한다. (CORS 허용 확인됨)
- *      - 전부 성공하면 실시간 목록으로 조용히 교체
- *      - 하나라도 실패하면(네트워크·차단 등) 스냅샷을 그대로 유지
+ * 데이터 출처
+ *   네이버 부동산 중개사 상세 페이지(https://fin.land.naver.com/realtors/Q6ZnGWXcEO)에
+ *   등록된 더루트공인중개사사무소 매물만 수집한 정적 스냅샷 data/listings.json 을 읽어 표시한다.
+ *   - 매물마다 네이버 부동산 개별 매물 상세 URL(https://fin.land.naver.com/articles/{articleNumber})을
+ *     가지고 있으며, 카드를 누르면 그 주소로 바로 이동한다.
+ *   - fin.land 목록 API 는 브라우저 앱 전용(교차 출처 CORS 미허용)이라 페이지에서 실시간 호출하지 않는다.
+ *     매물 갱신은 scripts/fetch_naver_listings.py 로 data/listings.json 을 새로 만들어 배포한다.
  *
  * 페이지 구분: window.RUT_COMPLEX = 'lotte' | 'winners' (lotte.html / winners.html 에서 지정)
  */
@@ -14,14 +15,7 @@
 
   var KEY = window.RUT_COMPLEX === 'winners' ? 'winners' : 'lotte';
   var DATA_URL = 'data/listings.json';
-
-  var API_URL = 'https://realty.asil.kr/api_asil/data_sale_of_member.aspx';
-  var API_MEMBER = '52034'; // 아실 회원 페이지 JS에 들어 있는 더루트공인중개사사무소(member=-27172) 내부 회원번호
-  var API_DEALMODE = 'A01,B01,B02,B03';
-  var API_RLSTTYPE_CD = 'A01,A04,B01,A03,B03,A02';
-  var API_PAGE_SIZE = 20;
-  var API_MAX_PAGES = 15; // 안전장치 (단지당 최대 300건)
-  var DETAIL_URL = 'https://asil.kr/app/sale_info_cp.jsp?os=pc&user=0&offer={id}';
+  var DETAIL_URL = 'https://fin.land.naver.com/articles/{id}';
 
   var META = {
     lotte: {
@@ -51,7 +45,6 @@
 
   var base = [];               // 이 단지의 전체 매물 (최신 등록순)
   var snapshotStamp = '';      // 스냅샷 기준 시각 문자열
-  var liveStamp = '';          // 실시간 확인 시각 문자열
   var state = { unit: 'all', deal: 'all' };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -63,29 +56,10 @@
     return n;
   }
 
-  function sleep(ms) {
-    return new Promise(function (resolve) { setTimeout(resolve, ms); });
-  }
-
   function formatStamp(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
     if (!m) return '';
     return m[1] + '.' + m[2] + '.' + m[3] + ' ' + m[4] + ':' + m[5];
-  }
-
-  function nowStampKst() {
-    try {
-      var parts = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Seoul',
-        year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', hour12: false
-      }).formatToParts(new Date());
-      var o = {};
-      parts.forEach(function (p) { o[p.type] = p.value; });
-      return o.year + '.' + o.month + '.' + o.day + ' ' + o.hour + ':' + o.minute;
-    } catch (e) {
-      return '';
-    }
   }
 
   function formatDate(d) {
@@ -94,183 +68,9 @@
     return m[1].slice(2) + '.' + m[2] + '.' + m[3];
   }
 
-  /* ---------- 실시간 API 값을 화면 데이터로 변환 (아실 offer_parser.js 와 같은 규칙) ---------- */
-
-  function formatMoney(v) {
-    var money = (v === undefined || v === null) ? '' : String(v).trim();
-    if (!money) return '';
-    if (money.length > 5) {
-      var plain = money.replace(/,/g, '');
-      if (!/^\d+$/.test(plain)) return money;
-      var eog = plain.slice(0, plain.length - 4).replace(/^0+/, '') || '0';
-      var won = plain.slice(plain.length - 4);
-      var cheon = won.charAt(0);
-      var baeg = won.slice(1);
-      if (baeg === '000') return eog + '억' + (cheon === '0' ? '' : cheon + '천');
-      return eog + '억' + parseInt(won, 10) + '만';
-    }
-    return money;
-  }
-
-  function dealAndPrice(item) {
-    var cd = String(item.DEALTYPE_CD || '');
-    if (cd === 'A01') return { deal: '매매', price: formatMoney(item.DEAL_AMT) };
-    if (cd === 'B01') return { deal: '전세', price: formatMoney(item.WRRNT_AMT) };
-    var bits = [];
-    [formatMoney(item.WRRNT_AMT), String(item.LEASE_AMT || '').trim()].forEach(function (v) {
-      if (v && v !== '0') bits.push(v);
-    });
-    return { deal: '월세', price: bits.join('/') + '만' };
-  }
-
-  function typeLabel(item) {
-    var raw = String(item.SUB_RLSTTYPE_NM || '');
-    var label = raw
-      .replace('주택-', '')
-      .replace('공장-', '')
-      .replace('원룸-방', '원룸')
-      .replace('아파트 분양권', '분양권')
-      .replace('아파트분양권', '분양권');
-    if (raw.indexOf('건물-기타') === -1) label = label.replace('건물-', '');
-    if (String(item.HSCP_NO || '') === '151148') label = '아파트';
-    return label;
-  }
-
-  function mapApiItem(item, unit) {
-    // 안전장치: 응답에 다른 중개사 매물이 섞여 있으면 표시하지 않음
-    var brkg = String(item.BRKG_NM || '');
-    if (brkg && brkg.indexOf('더루트') === -1) return null;
-
-    var floorNum = String(item.CORES_FLR_CNT_NM || '').trim();
-    var floorText = floorNum ? floorNum + '층' : '';
-    var dongNum = String(item.BDONG_NM || '').trim();
-    var dongText = dongNum ? dongNum + '동' : '';
-    var building = [dongText, floorText].filter(Boolean).join(' ');
-
-    var dp = dealAndPrice(item);
-    var areaFloat = parseFloat(item.spc_v1);
-    var area = (!isNaN(areaFloat) && areaFloat > 0) ? Math.floor(areaFloat) : null;
-
-    var photo = String(item.PHTO_PATH || '').trim();
-    if (photo && photo.indexOf('http') !== 0) photo = 'https://realty.asil.kr/' + photo.replace(/^\/+/, '');
-    var photoCount = parseInt(item.PHTO_CNT, 10);
-    if (isNaN(photoCount)) photoCount = 0;
-
-    return {
-      id: String(item.mm_uid || ''),
-      complex: KEY,
-      unit: unit.code,
-      unitLabel: unit.label,
-      propertyType: typeLabel(item),
-      deal: dp.deal,
-      price: dp.price,
-      area: area,
-      areaText: area ? area + '㎡' : '',
-      dong: dongText,
-      floor: floorText,
-      building: building,
-      desc: String(item.FETR_DESC || '').trim(),
-      listedAt: String(item.SVC_DATE_STRT || '').trim(),
-      photo: photo,
-      photoCount: photoCount
-    };
-  }
-
-  /* ---------- 실시간 호출 (단지별 순차 · 페이지당 20건) ---------- */
-
-  function requestPage(unit, offset) {
-    var params = new URLSearchParams();
-    params.set('member', API_MEMBER);
-    params.set('oidx', '1');
-    params.set('oby', 'down');
-    params.set('total', String(API_PAGE_SIZE));
-    params.set('dealmode', API_DEALMODE);
-    params.set('rlsttype_cd', API_RLSTTYPE_CD);
-    params.set('hscp_no', unit.code);
-    params.set('last_mm_num', String(offset));
-    params.set('mm_uid', '');
-
-    var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
-
-    function done() {
-      if (timer) { clearTimeout(timer); timer = null; }
-    }
-
-    return fetch(API_URL + '?' + params.toString(), {
-      cache: 'no-store',
-      signal: controller ? controller.signal : undefined
-    }).then(function (res) {
-      done();
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    }, function (err) {
-      done();
-      throw err;
-    });
-  }
-
-  function fetchUnitLive(unit) {
-    var rows = [];
-    var seen = {};
-    var offset = 0;
-    var pages = 0;
-
-    function step() {
-      return requestPage(unit, offset).then(function (data) {
-        if (!data || !data.result) return rows;
-        var items = data.list_result || [];
-        if (!items.length) return rows;
-
-        var added = 0;
-        items.forEach(function (item) {
-          var row = mapApiItem(item, unit);
-          if (row && row.id && !seen[row.id]) {
-            seen[row.id] = 1;
-            rows.push(row);
-            added++;
-          }
-        });
-        if (!added) return rows;
-
-        offset += API_PAGE_SIZE;
-        pages++;
-        if (!data.next_page || pages >= API_MAX_PAGES) return rows;
-        return sleep(120).then(step);
-      });
-    }
-
-    return step();
-  }
-
-  function refreshLive() {
-    var units = META[KEY].units;
-    var collected = [];
-    var i = 0;
-
-    function nextUnit() {
-      if (i >= units.length) return Promise.resolve(true);
-      var unit = units[i++];
-      return fetchUnitLive(unit).then(function (rows) {
-        if (!rows || !rows.length) return false;
-        collected = collected.concat(rows);
-        if (i >= units.length) return true;
-        return sleep(150).then(nextUnit);
-      }).catch(function () {
-        return false;
-      });
-    }
-
-    return nextUnit().then(function (ok) {
-      if (!ok || !collected.length) return false;
-      base = collected;
-      liveStamp = nowStampKst();
-      renderHeader();
-      render();
-      return true;
-    }).catch(function () {
-      return false;
-    });
+  function detailUrl(item) {
+    if (item.naverUrl) return item.naverUrl;
+    return DETAIL_URL.replace('{id}', encodeURIComponent(item.naverArticleNo || item.id));
   }
 
   /* ---------- 화면 그리기 ---------- */
@@ -296,13 +96,7 @@
   }
 
   function renderHeader() {
-    var stampText = '';
-    if (liveStamp) {
-      stampText = liveStamp + ' 실시간 기준';
-    } else if (snapshotStamp) {
-      stampText = snapshotStamp + ' 기준';
-    }
-    $('stamp').textContent = stampText;
+    $('stamp').textContent = snapshotStamp ? snapshotStamp + ' 기준' : '';
     $('totalCount').textContent = base.length + '건';
   }
 
@@ -374,13 +168,14 @@
   }
 
   function renderCard(item) {
+    var naverNo = item.naverArticleNo || item.id;
     var a = make('a', 'card');
-    a.href = DETAIL_URL.replace('{id}', encodeURIComponent(item.id));
+    a.href = detailUrl(item);
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.setAttribute('aria-label',
       item.deal + ' ' + item.price + ', ' + item.unitLabel + ' ' + item.building + ' ' +
-      item.areaText + ' — 아실에서 상세 보기 (새 창)');
+      item.areaText + ' — 네이버 부동산에서 상세 보기 (새 창)');
 
     var top = make('div', 'card-top');
     top.appendChild(make('span', 'badge ' + (DEAL_CLASS[item.deal] || 'deal-sale'), item.deal));
@@ -404,8 +199,8 @@
     if (item.desc) a.appendChild(make('p', 'card-desc', item.desc));
 
     var foot = make('div', 'card-foot');
-    foot.appendChild(make('span', null, '아실 매물번호 ' + item.id));
-    var more = make('span', 'card-more', '아실에서 보기');
+    foot.appendChild(make('span', null, '네이버 매물번호 ' + naverNo));
+    var more = make('span', 'card-more', '네이버에서 보기');
     var svgNS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
@@ -482,17 +277,13 @@
 
   function boot() {
     renderStaticHeader();
-    loadSnapshot().then(function (snapOk) {
-      if (snapOk) {
+    loadSnapshot().then(function (ok) {
+      if (ok) {
         renderHeader();
         render();
+      } else {
+        showState('매물 정보를 불러오지 못했습니다.', '잠시 후 다시 시도해 주세요. 문제가 계속되면 사무실로 연락 주세요.');
       }
-      // 실시간 확인: 성공하면 실시간 목록으로 교체, 실패하면 스냅샷 유지
-      refreshLive().then(function (liveOk) {
-        if (!snapOk && !liveOk) {
-          showState('매물 정보를 불러오지 못했습니다.', '잠시 후 다시 시도해 주세요. 문제가 계속되면 사무실로 연락 주세요.');
-        }
-      });
     });
   }
 
