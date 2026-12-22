@@ -494,6 +494,91 @@
 
     .ch:hover .ch-chevron { transform: translateX(2px); color: var(--gold-deep); }
 
+    /* ---------- 단지별 전용 매물 카드 ---------- */
+    .complex-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cx {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px;
+      background: var(--card);
+      border: 1px solid #E4DCC8;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cx:active { transform: scale(0.988); }
+    .cx:hover { border-color: #D5C390; box-shadow: 0 10px 22px rgba(17, 43, 60, 0.10); }
+
+    .cx-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(155deg, #173A4F 0%, #112B3C 100%);
+      color: var(--gold-bright);
+      flex: none;
+    }
+
+    .cx-icon svg { width: 22px; height: 22px; }
+
+    .cx-body { flex: 1; min-width: 0; }
+
+    .cx-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 19px;
+      padding: 0 7px;
+      margin-bottom: 4px;
+      border-radius: 6px;
+      background: var(--gold-050);
+      border: 1px solid #EADFC2;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      color: var(--gold-deep);
+    }
+
+    .cx-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      color: var(--navy-900);
+    }
+
+    .cx-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      letter-spacing: -0.005em;
+    }
+
+    .cx-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold-100);
+      color: var(--navy-900);
+      flex: none;
+    }
+
+    .cx-arrow svg { width: 14px; height: 14px; }
+
     /* ---------- 푸터 ---------- */
     footer {
       padding: 26px 20px calc(30px + env(safe-area-inset-bottom));
@@ -630,6 +715,54 @@
           <span>fin.land.naver.com/realtor/choiuk144</span>
         </p>
       </a>
+
+      <!-- 단지별 루트 전용 매물 -->
+      <div class="section-head">
+        <h3>단지별 루트 전용 매물</h3>
+        <span>타사 매물 없이 루트 매물만</span>
+      </div>
+
+      <div class="complex-list">
+        <a class="cx" href="lotte.html" aria-label="계양 롯데캐슬 파크시티 매물 보기">
+          <span class="cx-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20V8.5L12 3l8 5.5V20"/>
+              <path d="M8 20v-6h8v6"/>
+              <path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/>
+            </svg>
+          </span>
+          <span class="cx-body">
+            <span class="cx-tag">단지 전용 탭</span>
+            <span class="cx-title">계양 롯데캐슬 파크시티 매물 보기</span>
+            <span class="cx-sub">1·2단지 · 루트 매물 142건만 보기</span>
+          </span>
+          <span class="cx-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 6 6 6-6 6"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="cx" href="winners.html" aria-label="제일풍경채 계양 위너스카이 매물 보기">
+          <span class="cx-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20V8.5L12 3l8 5.5V20"/>
+              <path d="M8 20v-6h8v6"/>
+              <path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/>
+            </svg>
+          </span>
+          <span class="cx-body">
+            <span class="cx-tag">단지 전용 탭</span>
+            <span class="cx-title">제일풍경채 계양 위너스카이 매물 보기</span>
+            <span class="cx-sub">1·2단지·오피스텔 · 루트 매물 11건만 보기</span>
+          </span>
+          <span class="cx-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 6 6 6-6 6"/>
+            </svg>
+          </span>
+        </a>
+      </div>
 
       <!-- 채널 리스트 -->
       <div class="section-head">
