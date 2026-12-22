@@ -190,9 +190,23 @@
     params.set('last_mm_num', String(offset));
     params.set('mm_uid', '');
 
-    return fetch(API_URL + '?' + params.toString(), { cache: 'no-store' }).then(function (res) {
+    var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
+
+    function done() {
+      if (timer) { clearTimeout(timer); timer = null; }
+    }
+
+    return fetch(API_URL + '?' + params.toString(), {
+      cache: 'no-store',
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      done();
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
+    }, function (err) {
+      done();
+      throw err;
     });
   }
 
