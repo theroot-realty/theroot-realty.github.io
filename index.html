@@ -17,13 +17,15 @@
 
   <style>
     /* =========================================================
-       루트부동산 링크페이지 — v6
-       v5 대비 변경점
-       1) 히어로 슬림화 → 390×844 첫 화면에 단지 카드 2개까지 노출
-       2) 골드 전화 버튼: 로고 골드(#BFA55B) 기준 샴페인 그라데이션 + 가운데 정렬
-       3) 단지별 루트 전용 매물 카드를 네이버 전체 카드 위로 이동
-       4) 심벌 통일: 집 아이콘 → RÜT 마크(logo_rut_mark_dark.png) — 단지 카드·네이버 카드 공통
-       5) 네이버 전체 카드 컴팩트화(영문 주소 제거)
+       루트부동산 링크페이지 — v7 (단지↔네이버 색상 반전: 단지 카드 딥 네이비 / 네이버 카드 화이트)
+       v6 대비 변경점
+       1) 단지별 루트 전용 매물 카드(롯데캐슬·위너스카이): 흰색 → 딥 네이비/다크 틸(#112B3C) + 은은한 골드 하이라이트
+          · 글자 크림/화이트, 서브 밝은 톤, '단지 전용 탭' 골드 반투명 배지
+          · RÜT 심벌은 골드 테두리 반투명 캡슐 안에 배치, 화살표 원은 골드 + 네이비 화살표
+       2) 네이버 부동산 매물 보기 카드: 딥 네이비 → 깔끔한 화이트/크림 카드
+          · 글자 딥 네이비(#112B3C), 서브 차분한 그레이(#566570)
+          · RÜT 심벌은 딥 네이비 라운드 박스 안에 배치, 화살표는 골드 크림 원
+       3) 히어로·골드 전화 버튼·카드 순서·공식 채널 4개·푸터·높이/간격·링크는 v6와 동일
        ========================================================= */
     :root {
       /* 브랜드 컬러: 딥 네이비(#112B3C) + 골드(#BFA55B) — 로고 실측값 */
@@ -298,24 +300,28 @@
       white-space: nowrap;
     }
 
-    /* 대표 하이라이트 카드 (v6 컴팩트) */
+    /* 대표 하이라이트 카드 (v7: 화이트 카드로 반전) — 보더는 inset shadow로 그려 v6 높이 유지 */
     .highlight {
       position: relative;
       overflow: hidden;
       display: block;
       padding: 15px 17px 15px;
       border-radius: 22px;
-      color: #FFFFFF;
+      color: var(--navy-900);
       background:
-        radial-gradient(120% 130% at 100% 0%, rgba(191, 165, 91, 0.42) 0%, rgba(191, 165, 91, 0.10) 46%, transparent 70%),
-        linear-gradient(150deg, #183F56 0%, #112B3C 58%, #0C2030 100%);
-      box-shadow: var(--shadow-strong), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+        radial-gradient(120% 130% at 100% 0%, rgba(191, 165, 91, 0.16) 0%, rgba(191, 165, 91, 0.04) 46%, transparent 70%),
+        linear-gradient(180deg, #FFFFFF 0%, #FDFCF8 100%);
+      box-shadow: var(--shadow-card), inset 0 0 0 1px #E4DCC8;
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .highlight:active {
       transform: scale(0.988);
-      box-shadow: 0 10px 22px rgba(17, 43, 60, 0.26);
+      box-shadow: 0 4px 12px rgba(17, 43, 60, 0.08), inset 0 0 0 1px #D5C390;
+    }
+
+    .highlight:hover {
+      box-shadow: 0 12px 24px rgba(17, 43, 60, 0.10), inset 0 0 0 1px #D5C390;
     }
 
     .highlight::before {
@@ -326,7 +332,7 @@
       width: 150px;
       height: 150px;
       border-radius: 50%;
-      border: 1px solid rgba(191, 165, 91, 0.22);
+      border: 1px solid rgba(191, 165, 91, 0.24);
       pointer-events: none;
     }
 
@@ -336,8 +342,8 @@
       bottom: -14px;
       width: 118px;
       height: 118px;
-      color: #E9D9A8;
-      opacity: 0.06;
+      color: var(--gold);
+      opacity: 0.07;
       pointer-events: none;
     }
 
@@ -349,16 +355,15 @@
       justify-content: space-between;
     }
 
-    /* 좌측 심벌: 네이비 카드 위 골드 테두리 캡슐 + RÜT 마크(투명 PNG) */
+    /* 좌측 심벌: 화이트 카드 위 딥 네이비 라운드 박스 + RÜT 마크(투명 PNG) */
     .hl-icon {
       height: 38px;
       padding: 0 12px;
       border-radius: 12px;
       display: grid;
       place-items: center;
-      background: rgba(191, 165, 91, 0.14);
-      border: 1px solid rgba(191, 165, 91, 0.30);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: linear-gradient(155deg, #173A4F 0%, #112B3C 100%);
+      box-shadow: inset 0 0 0 1px rgba(191, 165, 91, 0.24);
     }
 
     .hl-icon img {
@@ -366,15 +371,16 @@
       height: auto;
     }
 
+    /* 화이트 카드용 깔끔한 원형 화살표: 골드 크림 원 + 네이비 화살표 */
     .hl-arrow {
       width: 36px;
       height: 36px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: var(--gold);
+      background: var(--gold-100);
       color: var(--navy-900);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+      box-shadow: inset 0 0 0 1px rgba(191, 165, 91, 0.28);
       transition: transform 0.2s ease;
     }
 
@@ -390,7 +396,7 @@
       font-weight: 800;
       line-height: 1.3;
       letter-spacing: -0.025em;
-      color: #FFFFFF;
+      color: var(--navy-900);
     }
 
     .hl-desc {
@@ -399,7 +405,7 @@
       margin-top: 2px;
       font-size: 12.5px;
       line-height: 1.5;
-      color: rgba(221, 231, 239, 0.82);
+      color: #566570;
       font-weight: 400;
     }
 
@@ -439,31 +445,52 @@
       gap: 8px;
     }
 
+    /* v7: 단지 카드를 딥 네이비/다크 틸 + 골드 하이라이트로 반전 */
     .cx {
       position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       gap: 11px;
       padding: 12px 12px 12px 13px;
-      background: var(--card);
-      border: 1px solid #E4DCC8;
+      color: #FFFFFF;
+      background:
+        radial-gradient(120% 150% at 100% 0%, rgba(191, 165, 91, 0.40) 0%, rgba(191, 165, 91, 0.10) 46%, transparent 72%),
+        linear-gradient(150deg, #183F56 0%, #112B3C 58%, #0C2030 100%);
+      border: 1px solid rgba(191, 165, 91, 0.28);
       border-radius: 18px;
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 10px 22px rgba(17, 43, 60, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.10);
       transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .cx:active { transform: scale(0.988); }
-    .cx:hover { border-color: #D5C390; box-shadow: 0 10px 22px rgba(17, 43, 60, 0.10); }
+    /* 우측 상단 은은한 골드 링 (히어로/네이버 카드와 같은 장식 언어) */
+    .cx::before {
+      content: "";
+      position: absolute;
+      right: -48px;
+      top: -74px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 1px solid rgba(191, 165, 91, 0.20);
+      pointer-events: none;
+    }
 
-    /* 좌측 심벌: 딥 네이비 박스 + RÜT 마크(투명 PNG) */
+    .cx > * { position: relative; z-index: 1; }
+
+    .cx:active { transform: scale(0.988); }
+    .cx:hover { border-color: rgba(191, 165, 91, 0.52); box-shadow: 0 12px 24px rgba(17, 43, 60, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10); }
+
+    /* 좌측 심벌: 다크 카드 위 골드 테두리 반투명 캡슐 + RÜT 마크(투명 PNG) */
     .cx-icon {
       width: 48px;
       height: 48px;
       border-radius: 14px;
       display: grid;
       place-items: center;
-      background: linear-gradient(155deg, #173A4F 0%, #112B3C 100%);
-      box-shadow: inset 0 0 0 1px rgba(191, 165, 91, 0.24);
+      background: rgba(191, 165, 91, 0.14);
+      border: 1px solid rgba(191, 165, 91, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       flex: none;
     }
 
@@ -481,13 +508,13 @@
       padding: 0 6px;
       margin-bottom: 3px;
       border-radius: 6px;
-      background: var(--gold-050);
-      border: 1px solid #EADFC2;
+      background: rgba(191, 165, 91, 0.18);
+      border: 1px solid rgba(191, 165, 91, 0.42);
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.01em;
       line-height: 1;
-      color: var(--gold-deep);
+      color: #EADCAE;
     }
 
     .cx-title {
@@ -496,7 +523,7 @@
       font-weight: 800;
       line-height: 1.35;
       letter-spacing: -0.025em;
-      color: var(--navy-900);
+      color: #FFFFFF;
       white-space: nowrap;
     }
 
@@ -505,18 +532,20 @@
       margin-top: 2px;
       font-size: 11.5px;
       line-height: 1.45;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.72);
       letter-spacing: -0.005em;
     }
 
+    /* 다크 카드 강조용: 골드 원 + 진한 네이비 화살표 */
     .cx-arrow {
       width: 28px;
       height: 28px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background: var(--gold-100);
+      background: var(--gold);
       color: var(--navy-900);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
       flex: none;
     }
 
@@ -633,7 +662,7 @@
       outline-offset: 3px;
     }
 
-    .highlight:focus-visible { outline-color: rgba(191, 165, 91, 0.85); outline-offset: 3px; border-radius: 22px; }
+    .highlight:focus-visible { outline-color: rgba(17, 43, 60, 0.55); outline-offset: 3px; border-radius: 22px; }
 
     /* 모션 최소화 설정 존중 */
     @media (prefers-reduced-motion: reduce) {
