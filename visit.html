@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>루트부동산 오시는 길 | 더루트공인중개사사무소</title>
+  <meta name="description" content="더루트공인중개사사무소 오시는 길. 인천 계양구 마장로544번길 10, 지하1층 R93/R92 주차 후 1층. 4단계 사진 가이드와 네이버지도·카카오맵·티맵 길안내.">
+  <meta name="theme-color" content="#112B3C">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="assets/listings.css">
+
+  <style>
+    /* =========================================================
+       오시는 길(visit.html) — v8 브랜드 (딥 네이비 #112B3C + 골드 #BFA55B)
+       assets/listings.css 의 hero · page · call-bar · site-foot 골격을 그대로 쓰고
+       이 페이지 전용 섹션(원탭 길안내 · 검색어 복사 · 사진 가이드)만 추가 스타일.
+       ========================================================= */
+
+    main.visit-main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 18px 16px 4px;
+    }
+
+    .v-section {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .v-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 4px;
+    }
+    .v-head h2 {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--navy-900);
+    }
+    .v-head span {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--soft);
+    }
+
+    /* ---------- 원탭 길안내 카드 ---------- */
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .nav-list li + li { border-top: 1px solid #EDF0F3; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 14px;
+      transition: background-color 0.18s ease;
+    }
+    .nav-item:active { background: #F7F3E8; }
+    .nav-item:hover { background: #FBF9F2; }
+
+    .nav-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .nav-ico svg { width: 24px; height: 24px; }
+    .nav-ico--naver {
+      background: #E7F8EE;
+      border: 1px solid #BEE5CF;
+      color: #03A94D;
+    }
+    .nav-ico--kakao {
+      background: #FFF6CC;
+      border: 1px solid #F1DD8A;
+      color: #3A1D1D;
+    }
+    .nav-ico--tmap {
+      background: #FDECEF;
+      border: 1px solid #F5C5CE;
+      color: #D7193C;
+    }
+
+    .nav-body { flex: 1; min-width: 0; }
+    .nav-title {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .nav-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 1.45;
+      letter-spacing: -0.005em;
+      color: var(--muted);
+    }
+    .nav-go {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: var(--gold-050);
+      border: 1px solid #ECE4CF;
+      color: var(--gold-deep);
+    }
+    .nav-go svg { width: 14px; height: 14px; }
+    .nav-item:active .nav-go { background: var(--gold); color: var(--navy-900); }
+
+    /* ---------- 네비 검색어 복사 ---------- */
+    .copy-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 14px;
+      text-align: left;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--gold);
+      background: var(--gold-050);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+    .copy-card:active { transform: scale(0.988); }
+    .copy-card.is-done {
+      background: #F1E7C8;
+      border-style: solid;
+      border-color: var(--gold-deep);
+    }
+    .copy-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      background: rgba(191, 165, 91, 0.20);
+      border: 1px solid rgba(191, 165, 91, 0.48);
+      color: var(--navy-900);
+    }
+    .copy-ico svg { width: 19px; height: 19px; }
+    .copy-body { flex: 1; min-width: 0; }
+    .copy-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .copy-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--navy-900);
+    }
+    .copy-status {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--navy-900);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .copy-card.is-done .copy-status {
+      background: var(--gold-deep);
+      color: #FFFFFF;
+    }
+    .copy-term {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.005em;
+      color: #4E5E6B;
+    }
+    .copy-hint {
+      padding: 0 4px;
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--soft);
+    }
+
+    /* ---------- 4단계 사진 가이드 ---------- */
+    .steps-card {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .steps-card img {
+      width: 100%;
+      height: auto;
+    }
+
+    .visit-notice { margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== 상단 헤더 ===== -->
+    <header class="hero">
+      <div class="hero-top">
+        <a class="back" href="./" aria-label="루트부동산 링크페이지 홈으로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          홈으로
+        </a>
+        <img class="hero-logo" src="logo_rut_dark.png" width="865" height="487" alt="루트부동산 로고">
+      </div>
+
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21.5s7-5.9 7-11.3a7 7 0 1 0-14 0c0 5.4 7 11.3 7 11.3Z"/>
+          <circle cx="12" cy="10.2" r="2.6"/>
+        </svg>
+        사진 가이드 · 원탭 길안내
+      </div>
+
+      <h1>루트부동산 오시는 길</h1>
+      <p class="hero-sub">인천 계양구 마장로544번길 10 · 지하1층 R93/R92 주차 후 1층</p>
+      <p class="hero-meta">
+        <span>사무실 전화 상담 <b>032-724-8454</b></span>
+      </p>
+      <span class="hero-trim" aria-hidden="true"></span>
+    </header>
+
+    <!-- ===== 본문 ===== -->
+    <main class="visit-main">
+
+      <!-- 원탭 길안내 -->
+      <section class="v-section" aria-labelledby="navTitle">
+        <div class="v-head">
+          <h2 id="navTitle">원탭 길안내</h2>
+          <span>누르면 바로 열려요</span>
+        </div>
+
+        <ul class="nav-list">
+          <li>
+            <a class="nav-item" href="https://map.naver.com/p/entry/place/2014866534" target="_blank" rel="noopener" aria-label="네이버지도에서 더루트공인중개사사무소 위치 보기 (새 창)">
+              <span class="nav-ico nav-ico--naver" aria-hidden="true">N</span>
+              <span class="nav-body">
+                <span class="nav-title">네이버지도</span>
+                <span class="nav-sub">더루트공인중개사사무소 장소 보기</span>
+              </span>
+              <span class="nav-go" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 6 6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a class="nav-item" href="https://map.kakao.com/link/to/%EC%A0%9C%EC%9D%BC%ED%92%8D%EA%B2%BD%EC%B1%84%EA%B3%84%EC%96%91%EC%9C%84%EB%84%88%EC%8A%A4%EC%B9%B4%EC%9D%B41%EB%8B%A8%EC%A7%80%EC%95%84%ED%8C%8C%ED%8A%B8%20%ED%9B%84%EB%AC%B8,37.5261181,126.7078797" target="_blank" rel="noopener" aria-label="카카오맵 · 카카오내비로 제일풍경채 계양 위너스카이 1단지아파트 후문 길안내 (새 창)">
+              <span class="nav-ico nav-ico--kakao" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3.6c-5 0-9 3.1-9 6.9 0 2.4 1.6 4.6 4.1 5.8l-.9 3.1c-.1.4.2.7.6.5l3.8-2.3c.5.1.9.1 1.4.1 5 0 9-3.1 9-6.9s-4-7.2-9-7.2Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="nav-body">
+                <span class="nav-title">카카오맵 · 카카오내비</span>
+                <span class="nav-sub">제일풍경채 위너스카이 1단지 후문으로 안내</span>
+              </span>
+              <span class="nav-go" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 6 6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a class="nav-item" href="tmap://route?goalname=%EC%A0%9C%EC%9D%BC%ED%92%8D%EA%B2%BD%EC%B1%84%EA%B3%84%EC%96%91%EC%9C%84%EB%84%88%EC%8A%A4%EC%B9%B4%EC%9D%B41%EB%8B%A8%EC%A7%80%EC%95%84%ED%8C%8C%ED%8A%B8%ED%9B%84%EB%AC%B8&goalx=126.7078797&goaly=37.5261181" aria-label="티맵으로 길안내 (모바일 티맵 앱)">
+              <span class="nav-ico nav-ico--tmap" aria-hidden="true">T</span>
+              <span class="nav-body">
+                <span class="nav-title">티맵(TMAP)</span>
+                <span class="nav-sub">모바일 티맵 앱 설치 시 바로 실행</span>
+              </span>
+              <span class="nav-go" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 6 6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <button class="copy-card" id="copyBtn" type="button" data-copy="제일풍경채 계양 위너스카이 1단지아파트 후문" aria-label="네비 검색어 복사: 제일풍경채 계양 위너스카이 1단지아파트 후문">
+          <span class="copy-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="11" height="11" rx="2.2"/>
+              <path d="M5 15H4.2A1.7 1.7 0 0 1 2.5 13.3V4.7A1.7 1.7 0 0 1 4.2 3h8.6A1.7 1.7 0 0 1 14.5 4.7V5"/>
+            </svg>
+          </span>
+          <span class="copy-body">
+            <span class="copy-row">
+              <span class="copy-title">네비 검색어 복사</span>
+              <span class="copy-status" id="copyStatus" aria-live="polite">복사</span>
+            </span>
+            <span class="copy-term">제일풍경채 계양 위너스카이 1단지아파트 후문</span>
+          </span>
+        </button>
+        <p class="copy-hint">티맵·카카오내비가 열리지 않으면 검색어를 복사해 네비 앱에 붙여넣어 주세요.</p>
+      </section>
+
+      <!-- 4단계 사진 가이드 -->
+      <section class="v-section" aria-labelledby="guideTitle">
+        <div class="v-head">
+          <h2 id="guideTitle">4단계 사진 가이드</h2>
+          <span>STEP 01 – 04</span>
+        </div>
+        <figure class="steps-card">
+          <img src="assets/visit_steps.jpg" width="758" height="1880" alt="루트부동산 오시는 길 4단계 사진 가이드. STEP 01 제일풍경채 계양 위너스카이 1단지 후문, STEP 02 지하1층 상가·오피스텔 전용주차장 진입 후 R93 앞 우회전, STEP 03 R93·R92 근처 주차, STEP 04 계단으로 1층 올라오기." decoding="async">
+        </figure>
+      </section>
+
+      <p class="notice visit-notice">
+        <strong>안내</strong> 차량은 제일풍경채 계양 위너스카이 1단지 후문(GS편의점 건너편)으로 진입해 지하1층 상가·오피스텔 전용주차장 R93·R92 근처에 주차하시고, 안내판을 따라 계단으로 1층 올라오시면 됩니다.
+      </p>
+    </main>
+
+    <!-- ===== 푸터 ===== -->
+    <footer class="site-foot">
+      <div class="foot-mark" aria-hidden="true"></div>
+      <p class="foot-main">더루트공인중개사사무소<span class="sep" aria-hidden="true">·</span>대표 최욱<span class="sep" aria-hidden="true">·</span>032-724-8454</p>
+      <p>등록번호 28245-2025-00018 · 인천 계양구 마장로544번길 10, A2동 109호(효성동, 제일풍경채 계양 위너스카이 1단지)</p>
+    </footer>
+  </div>
+
+  <!-- ===== 하단 고정 전화 상담 ===== -->
+  <div class="call-bar">
+    <a class="call-btn" href="tel:0327248454" aria-label="사무실 전화 상담, 대표번호 032-724-8454">
+      <span class="call-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.5 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.8 1.7h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.4a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" transform="translate(0 1)"/>
+        </svg>
+      </span>
+      <span class="call-text">
+        <span class="call-label">사무실 전화 상담</span>
+        <span class="call-num">032-724-8454</span>
+      </span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copyBtn');
+      var status = document.getElementById('copyStatus');
+      var term = btn ? (btn.getAttribute('data-copy') || '') : '';
+      var resetTimer = null;
+
+      function legacyCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.width = '1px';
+        ta.style.height = '1px';
+        ta.style.padding = '0';
+        ta.style.border = '0';
+        ta.style.outline = 'none';
+        ta.style.boxShadow = 'none';
+        ta.style.background = 'transparent';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+
+        var ok = false;
+        try {
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          ok = document.execCommand('copy');
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function showDone(ok) {
+        btn.classList.add('is-done');
+        status.textContent = ok ? '복사되었습니다!' : '복사 실패 — 길게 눌러 복사';
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          btn.classList.remove('is-done');
+          status.textContent = '복사';
+        }, 2600);
+      }
+
+      function copyTerm() {
+        if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(term).then(function () {
+            showDone(true);
+          }).catch(function () {
+            showDone(legacyCopy(term));
+          });
+        } else {
+          showDone(legacyCopy(term));
+        }
+      }
+
+      if (btn) btn.addEventListener('click', copyTerm);
+    })();
+  </script>
+</body>
+</html>
