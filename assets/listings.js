@@ -30,7 +30,8 @@
       units: [
         { code: '167438', label: '1단지' },
         { code: '167439', label: '2단지' },
-        { code: '167918', label: '오피스텔' }
+        { code: '167918', label: '오피스텔' },
+        { code: 'shop', label: '상가' }
       ]
     },
     hoban: {

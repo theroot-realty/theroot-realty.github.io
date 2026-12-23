@@ -7,7 +7,10 @@
   lotte    : 계양 롯데캐슬 파크시티
              177777 (1단지) / 179961 (2단지)
   winners  : 제일풍경채 계양 위너스카이
-             167438 (1단지) / 167439 (2단지) / 167918 (1단지 오피스텔)
+             167438 (1단지) / 167439 (2단지) / 167918 (1단지 오피스텔) / shop (단지내 상가)
+             · 단지내 상가는 네이버 카드 단지명이 '효성동 단지내상가'로 고정돼 있어
+               사용승인 표기(카드 요약 첫 항목)가 2025.08·2025.09(위너스카이 판매시설동)인 상가점포만 포함한다.
+               (효성동의 다른 단지내상가 2022.06 승인 건 등은 제외)
   hoban    : 인천연희공원 호반써밋 파크에디션 (네이버 단지명: 인천연희공원호반써밋파크에디션)
              159659 (아파트 단일 단지, 1,370세대)
 
@@ -64,6 +67,13 @@ COMPLEXES = {
             {"code": "167438", "label": "1단지", "name": "제일풍경채계양위너스카이1단지"},
             {"code": "167439", "label": "2단지", "name": "제일풍경채계양위너스카이2단지"},
             {"code": "167918", "label": "오피스텔", "name": "제일풍경채계양위너스카이1단지(오피스텔)"},
+            {
+                "code": "shop",
+                "label": "상가",
+                "name": "효성동 단지내상가",
+                "kind": "shop",
+                "approvals": ["2025.08", "2025.09"],
+            },
         ],
     },
     "hoban": {
@@ -81,10 +91,21 @@ OUT_PATH = ROOT / "data" / "listings.json"
 
 # ---------- 단지 매칭 ----------
 
-def match_unit(name: str, property_type: str) -> tuple[str, dict] | None:
+def match_unit(name: str, property_type: str, approval: str = "") -> tuple[str, dict] | None:
     """카드의 단지명(예: '계양롯데캐슬파크시티1단지 1003동')을 대상 단지(lotte·winners·hoban)로 매핑."""
     for key, conf in COMPLEXES.items():
         for unit in conf["units"]:
+            if unit.get("kind") == "shop":
+                # 위너스카이 단지내 상가: 네이버 카드 단지명은 '효성동 단지내상가'로 고정.
+                # 사용승인 표기(카드 요약 첫 항목, 예: '2025.08(2년차)')가 위너스카이
+                # 판매시설동 승인월(2025.08·2025.09)인 상가점포만 포함한다.
+                if (
+                    property_type == "상가점포"
+                    and name == unit["name"]
+                    and any((approval or "").startswith(a) for a in unit.get("approvals", []))
+                ):
+                    return key, unit
+                continue
             base = unit["name"].replace("(오피스텔)", "")
             if unit["code"] == "167918":
                 # 위너스카이 1단지 오피스텔은 단지명이 같고 매물유형이 '오피스텔'인 경우만 해당
@@ -118,6 +139,8 @@ def format_price(raw: str) -> tuple[str, str]:
             cheon = man // 1000
             return deal, f"{eog}억" + (f"{cheon}천" if cheon else "")
         return deal, f"{eog}억{man}만"
+    if rest.replace(",", "").isdigit():
+        return deal, rest + "만"
     return deal, rest
 
 
@@ -146,19 +169,34 @@ def to_listing(fields: list[str]) -> dict | None:
     if not article_no.isdigit() or not name:
         return None
 
-    matched = match_unit(name, ptype)
+    matched = match_unit(name, ptype, area_raw)
     if not matched:
         return None  # 대상 단지(lotte·winners·hoban) 외 매물은 제외
     complex_key, unit = matched
 
-    dong = name[len(unit["name"].replace("(오피스텔)", "")):].strip() if name.startswith(
-        unit["name"].replace("(오피스텔)", "")) else name.split()[-1]
     deal, price = format_price(price_raw)
-    area, area_text = parse_area(area_raw)
-    floor, direction = parse_floor(floor_raw)
-    building = " ".join(x for x in (dong, floor) if x)
 
-    property_type = "분양권" if ptype == "아파트분양권" else ptype
+    if unit.get("kind") == "shop":
+        # 상가 카드 요약: [상가점포, '2025.08(2년차)', '계약56.19㎡ (전용48.92)', '2/2층']
+        # → area_raw=사용승인 표기, floor_raw='계약56.19㎡ (전용48.92) 2/2층'
+        spec = floor_raw.strip()
+        mfloor = re.search(r"(\d+\s*/\s*\d+층)\s*$", spec)
+        dong = ""
+        floor = mfloor.group(1).replace(" ", "") if mfloor else ""
+        direction = ""
+        area_text = (spec[:mfloor.start()] if mfloor else spec).strip()
+        marea = re.search(r"계약\s*(\d+)", area_text)
+        area = int(marea.group(1)) if marea else None
+        building = floor
+        property_type = ptype  # '상가점포'
+    else:
+        dong = name[len(unit["name"].replace("(오피스텔)", "")):].strip() if name.startswith(
+            unit["name"].replace("(오피스텔)", "")) else name.split()[-1]
+        area, area_text = parse_area(area_raw)
+        floor, direction = parse_floor(floor_raw)
+        building = " ".join(x for x in (dong, floor) if x)
+
+        property_type = "분양권" if ptype == "아파트분양권" else ptype
 
     date_s = date.strip().replace(".", "-")
     if re.match(r"^\d{4}-\d{1,2}-\d{1,2}$", date_s):
