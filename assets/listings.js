@@ -11,10 +11,10 @@
  * 페이지 구분: window.RUT_COMPLEX = 'lotte' | 'winners' | 'hoban'
  *   (lotte.html / winners.html / hoban.html 에서 지정)
  *
- * 타입(평형) 필터 행 + 정렬(우선순위) 탭
+ * 타입(평형) 필터 행
  *   - typeTabs : 현재 단지·거래유형에 실제로 있는 평형만 자동 생성 (기본: 전용면적 큰 묶음 "84㎡",
  *                ?detail=1 또는 '세부 타입 보기'를 누르면 "84A" 세부 타입 모드, 상가는 10평 단위)
- *   - sortTabs : 최신순 · 낮은 가격순 · 높은 가격순
+ *   - 목록 순서는 최신 등록순(스냅샷 원래 순서) 고정이다. 가격 정렬은 두지 않는다.
  */
 (function () {
   'use strict';
@@ -58,15 +58,9 @@
   ];
   var DEAL_CLASS = { '매매': 'deal-sale', '전세': 'deal-jeonse', '월세': 'deal-monthly' };
 
-  var SORTS = [
-    { key: 'latest', label: '최신순' },
-    { key: 'price_asc', label: '낮은 가격순' },
-    { key: 'price_desc', label: '높은 가격순' }
-  ];
-
   var base = [];               // 이 단지의 전체 매물 (최신 등록순)
   var snapshotStamp = '';      // 스냅샷 기준 시각 문자열
-  var state = { unit: 'all', deal: 'all', type: 'all', sort: 'latest', detail: false };
+  var state = { unit: 'all', deal: 'all', type: 'all', detail: false };
   var currentTypeTabs = [];    // 현재 단지·거래유형 기준 타입 칩 목록
   var resetTypeScroll = false; // 단지·거래유형·모드가 바뀌면 타입 칩 가로 스크롤을 맨 앞으로
 
@@ -96,49 +90,7 @@
     return DETAIL_URL.replace('{id}', encodeURIComponent(item.naverArticleNo || item.id));
   }
 
-  /* ---------- 가격 · 면적 파싱 ---------- */
-
-  // "6억5천" -> 65000, "5억5212만" -> 55212, "8억262" -> 80262, "9,700만" -> 9700
-  // "3억 8,000" -> 38000, "4억" -> 40000, "2,000" -> 2000   (단위: 만원)
-  // 단위가 없는 숫자는 만원으로 본다("8억262", 월세 "65만" 등).
-  function parseAmount(text) {
-    var s = String(text == null ? '' : text).replace(/[\s,]/g, '').replace(/원$/, '');
-    if (!s) return null;
-    var total = 0;
-    var rx = /^(\d+(?:\.\d+)?)(억|천만|백만|천|백|만)?/;
-    while (s.length) {
-      var m = rx.exec(s);
-      if (!m) return null;
-      var unit = m[2];
-      var scale = 1;
-      if (unit === '억') scale = 10000;
-      else if (unit === '천만' || unit === '천') scale = 1000;
-      else if (unit === '백만' || unit === '백') scale = 100;
-      total += parseFloat(m[1]) * scale;
-      s = s.slice(m[0].length);
-    }
-    return total > 0 ? total : null;
-  }
-
-  // 가격 문자열 -> { main, deposit, monthly } | null
-  //   매매·전세 : main = 총 가격(만원)
-  //   월세 "4,000/310만" : main = 월세(뒤 숫자), deposit = 보증금(앞 숫자)
-  //   파싱할 수 없으면 null (정렬에서는 항상 맨 뒤로 보낸다)
-  function parsePrice(text) {
-    var raw = String(text == null ? '' : text).trim();
-    if (!raw) return null;
-    if (raw.indexOf('/') !== -1) {
-      var bits = raw.split('/');
-      if (bits.length !== 2) return null;
-      var dep = parseAmount(bits[0]);
-      var mon = parseAmount(bits[1]);
-      if (dep === null || mon === null) return null;
-      return { main: mon, deposit: dep, monthly: true };
-    }
-    var amt = parseAmount(raw);
-    if (amt === null) return null;
-    return { main: amt, deposit: null, monthly: false };
-  }
+  /* ---------- 면적 파싱 ---------- */
 
   // areaText "111A㎡ (전용84.95A)" -> { jeon: 84.95, letter: 'A' }
   // 전용면적 표기가 없으면 앞의 공급(계약)면적으로 대신한다.
@@ -201,29 +153,6 @@
     });
     list.sort(function (a, b) { return a.order - b.order; });
     return list;
-  }
-
-  // 정렬: 파싱 실패는 정렬 방향과 상관없이 항상 맨 뒤, 동률은 최신순(원래 순서)
-  function sortList(items) {
-    if (state.sort === 'latest') return items.slice();
-    var rows = items.map(function (it, i) { return { it: it, i: i }; });
-
-    if (state.sort === 'price_asc' || state.sort === 'price_desc') {
-      var dir = state.sort === 'price_asc' ? 1 : -1;
-      rows.forEach(function (r) { r.p = parsePrice(r.it.price); });
-      rows.sort(function (a, b) {
-        var ap = a.p, bp = b.p;
-        if (!ap && !bp) return a.i - b.i;
-        if (!ap) return 1;
-        if (!bp) return -1;
-        if (ap.main !== bp.main) return (ap.main - bp.main) * dir;
-        var ad = ap.deposit == null ? -1 : ap.deposit;
-        var bd = bp.deposit == null ? -1 : bp.deposit;
-        if (ad !== bd) return (ad - bd) * dir;
-        return a.i - b.i;
-      });
-    }
-    return rows.map(function (r) { return r.it; });
   }
 
   /* ---------- 화면 그리기 ---------- */
@@ -376,25 +305,6 @@
     resetTypeScroll = false;
   }
 
-  function renderSortTabs() {
-    var wrap = $('sortTabs');
-    if (!wrap) return;
-    wrap.innerHTML = '';
-    SORTS.forEach(function (s) {
-      var b = make('button', 'sort-tab', s.label);
-      b.type = 'button';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', state.sort === s.key ? 'true' : 'false');
-      b.setAttribute('aria-label', s.label + '으로 정렬');
-      b.addEventListener('click', function () {
-        if (state.sort === s.key) return;
-        state.sort = s.key;
-        render();
-      });
-      wrap.appendChild(b);
-    });
-  }
-
   function renderModeToggle() {
     var btn = $('modeToggle');
     if (!btn) return;
@@ -487,8 +397,6 @@
       if (nav) nav.style.display = 'none';
       $('listLabel').textContent = '전체 매물';
       $('listCountNum').textContent = '0건';
-      var sw = $('sortTabs');
-      if (sw) sw.innerHTML = '';
       var mt = $('modeToggle');
       if (mt) mt.hidden = true;
       showState('현재 등록 준비 중인 매물입니다.', '전화 문의 시 빠른 안내 도와드리겠습니다.');
@@ -498,7 +406,6 @@
     renderTypeTabs();
     renderUnitTabs();
     renderDealTabs();
-    renderSortTabs();
     renderModeToggle();
 
     var list = $('list');
@@ -532,13 +439,12 @@
     }
     list.hidden = false;
 
-    var sorted = sortList(filtered);
     var frag = document.createDocumentFragment();
-    sorted.forEach(function (item) { frag.appendChild(renderCard(item)); });
+    filtered.forEach(function (item) { frag.appendChild(renderCard(item)); });
     list.appendChild(frag);
 
     $('listLabel').textContent = labelBits.length ? labelBits.join(' · ') + ' 매물' : '전체 매물';
-    $('listCountNum').textContent = sorted.length + '건';
+    $('listCountNum').textContent = filtered.length + '건';
   }
 
   /* ---------- 시작 ---------- */

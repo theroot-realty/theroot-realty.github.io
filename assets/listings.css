@@ -312,25 +312,38 @@ button { font-family: inherit; }
 
 /* ---------- 목록 ---------- */
 .list-head {
-  padding: 13px 16px 0;
-}
-.list-head-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 0 4px;
+  gap: 8px;
+  padding: 13px 20px 0;
 }
 .list-count {
+  min-width: 0;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--navy-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .list-count b {
   margin-left: 2px;
   color: var(--gold-deep);
   font-variant-numeric: tabular-nums;
+}
+.list-head-tools {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.list-order {
+  font-size: 11.5px;
+  color: var(--soft);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
 }
 
 /* 세부 타입 모드 토글 */
@@ -359,42 +372,6 @@ button { font-family: inherit; }
   color: var(--navy-900);
 }
 .mode-toggle[hidden] { display: none; }
-
-/* 정렬(우선순위) 세그먼트 바 — 3개 균등 분할 */
-.sort-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3px;
-  margin-top: 9px;
-  padding: 3px;
-  border-radius: 13px;
-  background: #EDF1F4;
-  border: 1px solid #DFE6EB;
-}
-.sort-tab {
-  width: 100%;
-  min-width: 0;
-  height: 32px;
-  padding: 0 2px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #4E606E;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-}
-.sort-tab[aria-selected="true"] {
-  background: var(--navy-900);
-  color: #FFFFFF;
-  box-shadow: 0 3px 8px rgba(17, 43, 60, 0.22);
-}
 
 .cards {
   display: flex;
