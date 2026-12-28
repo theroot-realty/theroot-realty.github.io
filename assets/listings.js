@@ -11,11 +11,11 @@
  * 페이지 구분: window.RUT_COMPLEX = 'lotte' | 'winners' | 'hoban'
  *   (lotte.html / winners.html / hoban.html 에서 지정)
  *
- * 타입(평형) 필터 행
- *   - typeTabs : 현재 단지·거래유형에 실제로 있는 평형만 자동 생성 (기본: 전용면적 큰 묶음 "84㎡",
- *                ?detail=1 또는 '세부 타입 보기'를 누르면 "84A" 세부 타입 모드, 상가는 10평 단위)
- *   - 평형 묶음이 1종뿐이어도 그 안에 세부 타입이 2종 이상이면(예: 롯데 2단지 84A~84F)
- *     자동으로 세부 타입 칩을 보여 준다. 진짜로 타입이 1종뿐일 때만 행을 숨긴다.
+ * 타입(평형 묶음) 필터 행
+ *   - typeTabs : 현재 단지·거래유형에 실제로 있는 평형 묶음만 자동 생성 (전용면적 정수부 "84㎡", 상가는 10평 단위)
+ *   - 평형이 1종뿐이어도(예: 롯데 2단지 전부 84㎡) 매물이 1건 이상 있으면 칩 행을 숨기지 않고
+ *     '전체 54 · 84㎡ 54' 처럼 그대로 보여 준다. 매물 0건일 때만 숨긴다.
+ *   - 세부 타입(84A/84B…) 구분과 토글은 고객용 페이지에 두지 않는다.
  *   - 목록 순서는 최신 등록순(스냅샷 원래 순서) 고정이다. 가격 정렬은 두지 않는다.
  */
 (function () {
@@ -62,7 +62,7 @@
 
   var base = [];               // 이 단지의 전체 매물 (최신 등록순)
   var snapshotStamp = '';      // 스냅샷 기준 시각 문자열
-  var state = { unit: 'all', deal: 'all', type: 'all', detail: false };
+  var state = { unit: 'all', deal: 'all', type: 'all' };
   var currentTypeTabs = [];    // 현재 단지·거래유형 기준 타입 칩 목록
   var resetTypeScroll = false; // 단지·거래유형·모드가 바뀌면 타입 칩 가로 스크롤을 맨 앞으로
 
@@ -118,11 +118,10 @@
     return item.propertyType === '상가점포' || item.unit === 'shop';
   }
 
-  // 타입 필터 칩 정보
-  //   아파트·오피스텔(평형 묶음) : 전용면적 정수부 기준 "84㎡"
-  //   아파트·오피스텔(세부 타입) : "84A"
-  //   상가                      : 전용면적 10평 단위 "상가 10~20평"
-  function typeInfo(item, detail) {
+  // 타입 필터 칩 정보 (평형 묶음)
+  //   아파트·오피스텔 : 전용면적 정수부 기준 "84㎡"
+  //   상가            : 전용면적 10평 단위 "상가 10~20평"
+  function typeInfo(item) {
     var a = parseArea(item);
     if (isShopItem(item)) {
       if (a.jeon === null) return { key: 'sother', label: '상가 면적 기타', order: 20000 };
@@ -131,20 +130,16 @@
       if (band <= 0) return { key: 's0', label: '상가 10평 이하', order: 10000 };
       return { key: 's' + band, label: '상가 ' + band + '~' + (band + 10) + '평', order: 10000 + band };
     }
-    if (a.jeon === null) return { key: detail ? 'dother' : 'gother', label: '면적 기타', order: 30000 };
+    if (a.jeon === null) return { key: 'gother', label: '면적 기타', order: 30000 };
     var g = Math.floor(a.jeon + 1e-9);
-    if (detail) {
-      var order = g * 100 + (a.letter ? a.letter.charCodeAt(0) - 64 : 0);
-      return { key: 'd' + g + a.letter, label: a.letter ? g + a.letter : g + '㎡', order: order };
-    }
     return { key: 'g' + g, label: g + '㎡', order: g };
   }
 
-  function buildTypeTabs(items, detail) {
+  function buildTypeTabs(items) {
     var map = {};
     var list = [];
     items.forEach(function (item) {
-      var info = typeInfo(item, detail);
+      var info = typeInfo(item);
       var t = map[info.key];
       if (!t) {
         t = { key: info.key, label: info.label, order: info.order, count: 0 };
@@ -274,43 +269,26 @@
     return b;
   }
 
-  // 현재 조건(pool)에서 실제로 보여 줄 타입 칩과 모드를 정한다.
-  //   - '세부 타입 보기'(state.detail)면 세부 타입 칩
-  //   - 평형 묶음이 1종뿐이어도 세부 타입이 2종 이상이면 자동으로 세부 타입 칩
-  //     (이때는 토글 버튼을 숨긴다. 평형 묶음으로 바꿔도 같은 칩이 나오므로 헷갈리지 않게)
-  //   - 진짜로 타입이 1종뿐이면 호출 쪽에서 행을 숨긴다
-  function resolveTypeTabs(pool) {
-    var groupTabs = buildTypeTabs(pool, false);
-    var detailTabs = buildTypeTabs(pool, true);
-    var forceDetail = groupTabs.length < 2 && detailTabs.length >= 2;
-    var useDetail = state.detail || forceDetail;
-    return {
-      tabs: useDetail ? detailTabs : groupTabs,
-      detail: useDetail,
-      hideToggle: forceDetail
-    };
-  }
-
   function renderTypeTabs(pool) {
     var wrap = $('typeTabs');
-    if (!wrap) return null;
+    if (!wrap) return;
     var prevScroll = wrap.scrollLeft;
     wrap.innerHTML = '';
 
-    var res = resolveTypeTabs(pool);
-    var tabs = res.tabs;
+    var tabs = buildTypeTabs(pool);
     if (state.type !== 'all' && !tabs.some(function (t) { return t.key === state.type; })) {
       state.type = 'all';
       resetTypeScroll = true;
     }
     currentTypeTabs = tabs;
 
-    // 진짜로 타입이 하나뿐이면 '전체 5 / 84㎡ 5' 같은 중복 행은 숨기고 타입 선택도 풀어 둔다
-    if (tabs.length < 2) {
+    // 매물이 0건일 때만 칩 행을 숨긴다.
+    // 평형이 1종뿐이어도(예: 롯데 2단지 84㎡) '전체 54 · 84㎡ 54' 처럼 그대로 보여 준다.
+    if (tabs.length < 1) {
       state.type = 'all';
       wrap.hidden = true;
       resetTypeScroll = false;
-      return res;
+      return;
     }
     wrap.hidden = false;
 
@@ -319,43 +297,6 @@
 
     wrap.scrollLeft = resetTypeScroll ? 0 : prevScroll;
     resetTypeScroll = false;
-    return res;
-  }
-
-  function renderModeToggle(typeRes) {
-    var btn = $('modeToggle');
-    if (!btn) return;
-    if (typeRes && typeRes.hideToggle) {
-      btn.hidden = true;
-      return;
-    }
-    btn.hidden = false;
-    btn.setAttribute('aria-pressed', state.detail ? 'true' : 'false');
-    var txt = $('modeToggleText');
-    if (txt) txt.textContent = state.detail ? '평형 묶음 보기' : '세부 타입 보기';
-  }
-
-  function syncDetailUrl() {
-    try {
-      var q = location.search.replace(/^\?/, '').split('&').filter(function (p) {
-        return p && p.indexOf('detail=') !== 0;
-      });
-      if (state.detail) q.push('detail=1');
-      var next = location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash;
-      history.replaceState(null, '', next);
-    } catch (e) { /* 주소 변경이 막힌 환경에서는 그냥 넘어간다 */ }
-  }
-
-  function bindModeToggle() {
-    var btn = $('modeToggle');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      state.detail = !state.detail;
-      state.type = 'all';
-      resetTypeScroll = true;
-      syncDetailUrl();
-      render();
-    });
   }
 
   function renderCard(item) {
@@ -418,8 +359,6 @@
       if (nav) nav.style.display = 'none';
       $('listLabel').textContent = '전체 매물';
       $('listCountNum').textContent = '0건';
-      var mt = $('modeToggle');
-      if (mt) mt.hidden = true;
       showState('현재 등록 준비 중인 매물입니다.', '전화 문의 시 빠른 안내 도와드리겠습니다.');
       return;
     }
@@ -428,11 +367,9 @@
       return (state.unit === 'all' || l.unit === state.unit) &&
              (state.deal === 'all' || l.deal === state.deal);
     });
-    var typeRes = renderTypeTabs(typePool);
+    renderTypeTabs(typePool);
     renderUnitTabs();
     renderDealTabs();
-    renderModeToggle(typeRes);
-    var typeDetail = typeRes ? typeRes.detail : state.detail;
 
     var list = $('list');
     var stateBox = $('stateBox');
@@ -442,7 +379,7 @@
     var filtered = base.filter(function (l) {
       return (state.unit === 'all' || l.unit === state.unit) &&
              (state.deal === 'all' || l.deal === state.deal) &&
-             (state.type === 'all' || typeInfo(l, typeDetail).key === state.type);
+             (state.type === 'all' || typeInfo(l).key === state.type);
     });
 
     var labelBits = [];
@@ -492,16 +429,12 @@
   }
 
   function boot() {
-    if (/(?:^|[?&])detail=1(?:&|$)/.test(location.search)) state.detail = true;
-    bindModeToggle();
     renderStaticHeader();
     loadSnapshot().then(function (ok) {
       if (ok) {
         renderHeader();
         render();
       } else {
-        var mt = $('modeToggle');
-        if (mt) mt.hidden = true;
         showState('매물 정보를 불러오지 못했습니다.', '잠시 후 다시 시도해 주세요. 문제가 계속되면 사무실로 연락 주세요.');
       }
     });
