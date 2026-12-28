@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>루트공인중개사사무소 | 루트부동산 공식 링크</title>
+  <meta name="description" content="검단·계양 아파트 매매·전세·분양권 전문, 루트공인중개사사무소 정은선 대표공인중개사. 네이버 부동산 매물, 유튜브 랜선집구경, 네이버 블로그, 스레드 바로가기.">
+  <meta name="theme-color" content="#112B3C">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- 웹폰트: Pretendard(jsDelivr) + Noto Sans KR(Google Fonts), 미로딩 시 시스템 폰트로 폴백 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+
+  <style>
+    /* =========================================================
+       루트부동산 링크페이지 — v7 (단지↔네이버 색상 반전: 단지 카드 딥 네이비 / 네이버 카드 화이트)
+       v6 대비 변경점
+       1) 단지별 루트 전용 매물 카드(롯데캐슬·위너스카이): 흰색 → 딥 네이비/다크 틸(#112B3C) + 은은한 골드 하이라이트
+          · 글자 크림/화이트, 서브 밝은 톤, '단지 전용 탭' 골드 반투명 배지
+          · RÜT 심벌은 골드 테두리 반투명 캡슐 안에 배치, 화살표 원은 골드 + 네이비 화살표
+       2) 네이버 부동산 매물 보기 카드: 딥 네이비 → 깔끔한 화이트/크림 카드
+          · 글자 딥 네이비(#112B3C), 서브 차분한 그레이(#566570)
+          · RÜT 심벌은 딥 네이비 라운드 박스 안에 배치, 화살표는 골드 크림 원
+       3) 히어로·골드 전화 버튼·카드 순서·공식 채널 4개·푸터·높이/간격·링크는 v6와 동일
+       ========================================================= */
+    :root {
+      /* 브랜드 컬러: 딥 네이비(#112B3C) + 골드(#BFA55B) — 로고 실측값 */
+      --navy-950: #0C2030;
+      --navy-900: #112B3C;
+      --navy-800: #173A4F;
+      --navy-700: #1F4C66;
+      --gold: #BFA55B;
+      --gold-bright: #D8C48A;
+      --gold-deep: #9C833D;
+      --gold-100: #F3EDDC;
+      --gold-050: #F8F5EC;
+      --cream: #FAFAF8;
+      --card: #FFFFFF;
+      --line: #E3E8EC;
+      --ink: #14222E;
+      --muted: #5A6B78;
+      --soft: #6E7D8A;
+      --radius-lg: 24px;
+      --radius-md: 20px;
+      --shadow-card: 0 8px 22px rgba(17, 43, 60, 0.07);
+      --shadow-strong: 0 16px 34px rgba(17, 43, 60, 0.30);
+      --font: "Pretendard Variable", Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont,
+              "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, "Noto Sans CJK KR", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: #EAE7DE;
+      background-image: radial-gradient(rgba(17, 43, 60, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    svg { display: block; flex: none; }
+    img { display: block; }
+
+    /* ---------- 페이지 프레임 (최대 440px 중앙 정렬) ---------- */
+    .page {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--cream);
+      overflow: hidden;
+      box-shadow: 0 0 70px rgba(17, 43, 60, 0.14);
+    }
+
+    /* ---------- 상단 헤더 (v6 슬림형) ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: calc(16px + env(safe-area-inset-top)) 20px 13px;
+      color: #F7F5EF;
+      background:
+        radial-gradient(95% 72% at 50% 0%, rgba(191, 165, 91, 0.18) 0%, rgba(191, 165, 91, 0.05) 44%, transparent 70%),
+        linear-gradient(165deg, #0C2131 0%, #112B3C 52%, #173C52 100%);
+      border-radius: 0 0 24px 24px;
+    }
+
+    /* 로고 뒤 은은한 골드 링 */
+    .hero::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -164px;
+      width: 340px;
+      height: 340px;
+      margin-left: -170px;
+      border-radius: 50%;
+      border: 1px solid rgba(191, 165, 91, 0.16);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -108px;
+      width: 228px;
+      height: 228px;
+      margin-left: -114px;
+      border-radius: 50%;
+      border: 1px solid rgba(191, 165, 91, 0.12);
+      pointer-events: none;
+    }
+
+    /* 히어로 하단 얇은 골드 포인트 라인 */
+    .hero-trim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg,
+        rgba(191, 165, 91, 0) 0%,
+        rgba(191, 165, 91, 0.85) 20%,
+        #E9D9A8 50%,
+        rgba(191, 165, 91, 0.85) 80%,
+        rgba(191, 165, 91, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-logo {
+      width: 128px;
+      height: auto;
+      max-width: 56%;
+    }
+
+    .hero-rule {
+      position: relative;
+      width: 100%;
+      max-width: 188px;
+      height: 1px;
+      margin: 8px auto 7px;
+      background: linear-gradient(90deg,
+        rgba(191, 165, 91, 0) 0%,
+        rgba(191, 165, 91, 0.72) 50%,
+        rgba(191, 165, 91, 0) 100%);
+    }
+
+    .hero-rule::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      margin: -2.5px 0 0 -2.5px;
+      transform: rotate(45deg);
+      border-radius: 1px;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px rgba(17, 43, 60, 1);
+    }
+
+    .hero h1 {
+      max-width: 100%;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+
+    .hero-services {
+      position: relative;
+      z-index: 1;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(191, 165, 91, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .svc-label {
+      margin-right: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      line-height: 1.4;
+    }
+
+    .svc-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(191, 165, 91, 0.10);
+      border: 1px solid rgba(191, 165, 91, 0.34);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: #F4F0E4;
+      white-space: nowrap;
+    }
+
+    /* ---------- 본문 ---------- */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 12px 16px 0;
+    }
+
+    /* 사무실 전화 상담 CTA: 로고 골드(#BFA55B) 기준 샴페인 그라데이션, 가운데 정렬 */
+    .cta {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: center;
+      align-items: center;
+      column-gap: 12px;
+      min-width: 0;
+      padding: 12px 16px;
+      border-radius: 18px;
+      color: var(--navy-900);
+      background: linear-gradient(180deg, #D3BF82 0%, #C6AD66 32%, #BFA55B 62%, #B39A50 100%);
+      box-shadow:
+        0 8px 18px rgba(17, 43, 60, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .cta:active { transform: scale(0.985); }
+
+    .cta-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 0 0 1px rgba(17, 43, 60, 0.10);
+      color: var(--navy-900);
+    }
+
+    .cta-icon svg { width: 20px; height: 20px; }
+
+    .cta-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .cta-label {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: rgba(17, 43, 60, 0.78);
+    }
+
+    .cta-num {
+      margin-top: 2px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 대표 하이라이트 카드 (v7: 화이트 카드로 반전) — 보더는 inset shadow로 그려 v6 높이 유지 */
+    .highlight {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      padding: 15px 17px 15px;
+      border-radius: 22px;
+      color: var(--navy-900);
+      background:
+        radial-gradient(120% 130% at 100% 0%, rgba(191, 165, 91, 0.16) 0%, rgba(191, 165, 91, 0.04) 46%, transparent 70%),
+        linear-gradient(180deg, #FFFFFF 0%, #FDFCF8 100%);
+      box-shadow: var(--shadow-card), inset 0 0 0 1px #E4DCC8;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .highlight:active {
+      transform: scale(0.988);
+      box-shadow: 0 4px 12px rgba(17, 43, 60, 0.08), inset 0 0 0 1px #D5C390;
+    }
+
+    .highlight:hover {
+      box-shadow: 0 12px 24px rgba(17, 43, 60, 0.10), inset 0 0 0 1px #D5C390;
+    }
+
+    .highlight::before {
+      content: "";
+      position: absolute;
+      right: -42px;
+      top: -68px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 1px solid rgba(191, 165, 91, 0.24);
+      pointer-events: none;
+    }
+
+    .hl-watermark {
+      position: absolute;
+      right: -8px;
+      bottom: -14px;
+      width: 118px;
+      height: 118px;
+      color: var(--gold);
+      opacity: 0.07;
+      pointer-events: none;
+    }
+
+    .hl-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* 좌측 심벌: 화이트 카드 위 딥 네이비 라운드 박스 + RÜT 마크(투명 PNG) */
+    .hl-icon {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(155deg, #173A4F 0%, #112B3C 100%);
+      box-shadow: inset 0 0 0 1px rgba(191, 165, 91, 0.24);
+    }
+
+    .hl-icon img {
+      width: 42px;
+      height: auto;
+    }
+
+    /* 화이트 카드용 깔끔한 원형 화살표: 골드 크림 원 + 네이비 화살표 */
+    .hl-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold-100);
+      color: var(--navy-900);
+      box-shadow: inset 0 0 0 1px rgba(191, 165, 91, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .hl-arrow svg { width: 16px; height: 16px; }
+
+    .highlight:hover .hl-arrow { transform: translate(2px, -2px); }
+
+    .highlight h2 {
+      position: relative;
+      z-index: 1;
+      margin-top: 11px;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      color: var(--navy-900);
+    }
+
+    .hl-desc {
+      position: relative;
+      z-index: 1;
+      margin-top: 2px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #566570;
+      font-weight: 400;
+    }
+
+    /* 섹션 라벨 */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 4px 0;
+    }
+
+    .section-head h3 {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      color: var(--navy-900);
+    }
+
+    .section-head span {
+      font-size: 11px;
+      color: var(--soft);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    /* ---------- 단지별 전용 매물 카드 ---------- */
+    .complex {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .complex-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* v7: 단지 카드를 딥 네이비/다크 틸 + 골드 하이라이트로 반전 */
+    .cx {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 12px 12px 13px;
+      color: #FFFFFF;
+      background:
+        radial-gradient(120% 150% at 100% 0%, rgba(191, 165, 91, 0.40) 0%, rgba(191, 165, 91, 0.10) 46%, transparent 72%),
+        linear-gradient(150deg, #183F56 0%, #112B3C 58%, #0C2030 100%);
+      border: 1px solid rgba(191, 165, 91, 0.28);
+      border-radius: 18px;
+      box-shadow: 0 10px 22px rgba(17, 43, 60, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* 우측 상단 은은한 골드 링 (히어로/네이버 카드와 같은 장식 언어) */
+    .cx::before {
+      content: "";
+      position: absolute;
+      right: -48px;
+      top: -74px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 1px solid rgba(191, 165, 91, 0.20);
+      pointer-events: none;
+    }
+
+    .cx > * { position: relative; z-index: 1; }
+
+    .cx:active { transform: scale(0.988); }
+    .cx:hover { border-color: rgba(191, 165, 91, 0.52); box-shadow: 0 12px 24px rgba(17, 43, 60, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10); }
+
+    /* 좌측 심벌: 다크 카드 위 골드 테두리 반투명 캡슐 + RÜT 마크(투명 PNG) */
+    .cx-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(191, 165, 91, 0.14);
+      border: 1px solid rgba(191, 165, 91, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      flex: none;
+    }
+
+    .cx-icon img {
+      width: 34px;
+      height: auto;
+    }
+
+    .cx-body { flex: 1; min-width: 0; }
+
+    .cx-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 18px;
+      padding: 0 6px;
+      margin-bottom: 3px;
+      border-radius: 6px;
+      background: rgba(191, 165, 91, 0.18);
+      border: 1px solid rgba(191, 165, 91, 0.42);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      color: #EADCAE;
+    }
+
+    .cx-title {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    /* 긴 단지명(연희공원 호반써밋 파크에디션 등)은 한 줄에 들어가도록 1px 축소 */
+    .cx-title--long {
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .cx-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: -0.005em;
+    }
+
+    /* 다크 카드 강조용: 골드 원 + 진한 네이비 화살표 */
+    .cx-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--gold);
+      color: var(--navy-900);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+      flex: none;
+    }
+
+    .cx-arrow svg { width: 13px; height: 13px; }
+
+    /* 채널 리스트 카드 */
+    .channels {
+      margin-top: 7px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .channels li + li { border-top: 1px solid #EDF0F3; }
+
+    .ch {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 15px;
+      transition: background-color 0.18s ease;
+    }
+
+    .ch:active { background: #F7F3E8; }
+
+    .ch-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--gold-050);
+      border: 1px solid #ECE4CF;
+      color: var(--navy-900);
+    }
+
+    .ch-icon svg { width: 22px; height: 22px; }
+
+    .ch-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ch-title {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .ch-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ch-chevron {
+      width: 18px;
+      height: 18px;
+      color: #AEB9C3;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .ch:hover .ch-chevron { transform: translateX(2px); color: var(--gold-deep); }
+
+    /* ---------- 푸터 ---------- */
+    footer {
+      padding: 24px 20px calc(28px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+
+    .foot-mark {
+      width: 44px;
+      height: 2px;
+      border-radius: 2px;
+      margin: 0 auto 14px;
+      background: linear-gradient(90deg,
+        rgba(191, 165, 91, 0) 0%,
+        var(--gold) 30%,
+        #E5D5A2 70%,
+        rgba(191, 165, 91, 0) 100%);
+    }
+
+    .foot-main {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #384754;
+      letter-spacing: -0.005em;
+      line-height: 1.6;
+    }
+
+    .foot-main .sep { color: var(--gold-deep); margin: 0 5px; }
+
+    .foot-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--soft);
+      line-height: 1.6;
+    }
+
+    /* 포커스 접근성 */
+    a:focus-visible {
+      outline: 3px solid rgba(17, 43, 60, 0.55);
+      outline-offset: 3px;
+    }
+
+    .highlight:focus-visible { outline-color: rgba(17, 43, 60, 0.55); outline-offset: 3px; border-radius: 22px; }
+
+    /* 모션 최소화 설정 존중 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    /* 좁은 화면 보정 (≤ 374px / ≤ 339px) */
+    @media (max-width: 374px) {
+      .hero-logo { width: 118px; }
+      .hero h1 { font-size: 15.5px; }
+      .cx-title { font-size: 13.5px; }
+      .cx-title--long { font-size: 12.5px; }
+    }
+
+    @media (max-width: 339px) {
+      .hero h1 { font-size: 14.5px; }
+      .cta { padding: 11px 14px; }
+      .cta-icon { width: 38px; height: 38px; }
+      .cta-num { font-size: 20px; }
+      .cx-title { font-size: 12.5px; white-space: normal; }
+      .cx-icon { width: 44px; height: 44px; }
+      .cx-icon img { width: 31px; }
+      .highlight h2 { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ===== 상단 헤더 ===== -->
+    <header class="hero">
+      <div class="hero-top">
+        <img class="hero-logo" src="logo_rut_dark.png" width="865" height="487" alt="루트부동산 RÜT Real Estate Agent 로고">
+        <div class="hero-rule" aria-hidden="true"></div>
+        <h1>인천신축아파트 분양권전문 중개사무소</h1>
+      </div>
+
+      <div class="hero-services" role="list" aria-label="전문 분야">
+        <span class="svc-label">전문 분야</span>
+        <span class="svc-chip" role="listitem">아파트 매매</span>
+        <span class="svc-chip" role="listitem">전세</span>
+        <span class="svc-chip" role="listitem">분양권</span>
+      </div>
+      <span class="hero-trim" aria-hidden="true"></span>
+    </header>
+
+    <!-- ===== 본문 ===== -->
+    <main>
+
+      <!-- 사무실 전화 상담 CTA -->
+      <a class="cta" href="tel:0327248444" aria-label="사무실 전화 상담, 대표번호 032-724-8444">
+        <span class="cta-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 16.9v2.6a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.8 1.7h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.5 9.4a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" transform="translate(0 1)"/>
+          </svg>
+        </span>
+        <span class="cta-text">
+          <span class="cta-label">사무실 전화 상담</span>
+          <span class="cta-num">032-724-8444</span>
+        </span>
+      </a>
+
+      <!-- ===== 단지별 루트 전용 매물 =====
+           단지 카드 추가: 아래 <li>…</li> 블록 전체를 복사해 href·제목·건수만 수정
+           단지 카드 삭제: 해당 <li>…</li> 블록 삭제 -->
+      <section class="complex" aria-labelledby="complex-title">
+        <div class="section-head">
+          <h3 id="complex-title">단지별 루트 전용 매물</h3>
+          <span>타사 매물 없이 루트 매물만</span>
+        </div>
+
+        <ul class="complex-list">
+
+          <!-- [단지 카드] 계양 롯데캐슬 파크시티 -->
+          <li>
+            <a class="cx" href="lotte.html" aria-label="계양 롯데캐슬 파크시티 매물 보기">
+              <span class="cx-icon" aria-hidden="true">
+                <img src="logo_rut_mark_dark.png" width="849" height="311" alt="">
+              </span>
+              <span class="cx-body">
+                <span class="cx-tag">단지 전용 탭</span>
+                <span class="cx-title">계양 롯데캐슬 파크시티 매물 보기</span>
+                <span class="cx-sub">1·2단지 · 루트 매물 205건만 보기</span>
+              </span>
+              <span class="cx-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 6 6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+
+          <!-- [단지 카드] 제일풍경채 계양 위너스카이 -->
+          <li>
+            <a class="cx" href="winners.html" aria-label="제일풍경채 계양 위너스카이 매물 보기">
+              <span class="cx-icon" aria-hidden="true">
+                <img src="logo_rut_mark_dark.png" width="849" height="311" alt="">
+              </span>
+              <span class="cx-body">
+                <span class="cx-tag">단지 전용 탭</span>
+                <span class="cx-title">제일풍경채 계양 위너스카이 매물 보기</span>
+                <span class="cx-sub">1·2단지·오피스텔·상가 · 루트 매물 24건만 보기</span>
+              </span>
+              <span class="cx-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 6 6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+
+          <!-- [단지 카드] 인천연희공원 호반써밋 파크에디션 -->
+          <li>
+            <a class="cx" href="hoban.html" aria-label="인천연희공원 호반써밋 파크에디션 매물 보기">
+              <span class="cx-icon" aria-hidden="true">
+                <img src="logo_rut_mark_dark.png" width="849" height="311" alt="">
+              </span>
+              <span class="cx-body">
+                <span class="cx-tag">단지 전용 탭</span>
+                <span class="cx-title cx-title--long">연희공원 호반써밋 파크에디션 매물 보기</span>
+                <span class="cx-sub">아파트 · 루트 매물 31건만 보기</span>
+              </span>
+              <span class="cx-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 6 6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+
+        </ul>
+      </section>
+
+      <!-- 대표 하이라이트 카드: 네이버 부동산 전체 매물 (v6 컴팩트) -->
+      <a class="highlight" href="https://fin.land.naver.com/realtors/r9BRLO7uViAI" target="_blank" rel="noopener noreferrer" aria-label="네이버 부동산 매물 보기 (새 창)">
+        <svg class="hl-watermark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M7.5 19.5 L20 8.5 L32.5 19.5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 15.5 V26.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M20 21.5 C17 23.4 15 25.8 14 29.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M20 21.5 C23 23.4 25 25.8 26 29.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="hl-head">
+          <span class="hl-icon" aria-hidden="true">
+            <img src="logo_rut_mark_dark.png" width="849" height="311" alt="">
+          </span>
+          <span class="hl-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7"/>
+              <path d="M8.5 7H17v8.5"/>
+            </svg>
+          </span>
+        </div>
+
+        <h2>네이버 부동산 매물 보기</h2>
+        <p class="hl-desc">루트가 등록한 아파트 매물과 시세를 바로 확인해 보세요.</p>
+      </a>
+
+      <!-- 채널 리스트 -->
+      <section aria-labelledby="channels-title">
+        <div class="section-head">
+          <h3 id="channels-title">루트 공식 채널</h3>
+          <span>유튜브 · 블로그 · 스레드</span>
+        </div>
+
+        <ul class="channels">
+          <li>
+            <a class="ch" href="visit.html" aria-label="루트부동산 오시는 길">
+              <span class="ch-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21.5s7-5.9 7-11.3a7 7 0 1 0-14 0c0 5.4 7 11.3 7 11.3Z"/>
+                  <circle cx="12" cy="10.2" r="2.6"/>
+                </svg>
+              </span>
+              <span class="ch-body">
+                <span class="ch-title">루트부동산 오시는 길</span>
+                <span class="ch-sub">사진 가이드 · 티맵·네이버지도·카카오맵</span>
+              </span>
+              <svg class="ch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 6 6 6-6 6"/>
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <a class="ch" href="https://www.youtube.com/@root_realty" target="_blank" rel="noopener noreferrer" aria-label="유튜브 랜선집구경 @root_realty (새 창)">
+              <span class="ch-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M21.6 7.3a2.7 2.7 0 0 0-1.9-1.9C18 4.9 12 4.9 12 4.9s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.3 28.2 28.2 0 0 0 2 12a28.2 28.2 0 0 0 .4 4.7 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.2 28.2 0 0 0 22 12a28.2 28.2 0 0 0-.4-4.7Z" fill="currentColor"/>
+                  <path d="M10 15.2 15.2 12 10 8.8v6.4Z" fill="#FFFFFF"/>
+                </svg>
+              </span>
+              <span class="ch-body">
+                <span class="ch-title">유튜브 랜선집구경</span>
+                <span class="ch-sub">@root_realty · 영상으로 집 구경</span>
+              </span>
+              <svg class="ch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 6 6 6-6 6"/>
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <a class="ch" href="https://blog.naver.com/rooot_real" target="_blank" rel="noopener noreferrer" aria-label="네이버 공식 블로그 rooot_real (새 창)">
+              <span class="ch-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z"/>
+                  <path d="m13.5 7.5 3 3"/>
+                  <path d="M13 20h7"/>
+                </svg>
+              </span>
+              <span class="ch-body">
+                <span class="ch-title">네이버 공식 블로그</span>
+                <span class="ch-sub">루트부동산 블로그 · rooot_real</span>
+              </span>
+              <svg class="ch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 6 6 6-6 6"/>
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <a class="ch" href="https://www.threads.net/@root.real" target="_blank" rel="noopener noreferrer" aria-label="스레드 @root.real (새 창)">
+              <span class="ch-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M16 8v5a2.5 2.5 0 0 0 5 0v-1a9 9 0 1 0-3.6 7.2"/>
+                </svg>
+              </span>
+              <span class="ch-body">
+                <span class="ch-title">스레드 @root.real</span>
+                <span class="ch-sub">짧고 빠른 루트부동산 소식</span>
+              </span>
+              <svg class="ch-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 6 6 6-6 6"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- ===== 푸터 ===== -->
+    <footer>
+      <div class="foot-mark" aria-hidden="true"></div>
+      <p class="foot-main">루트공인중개사사무소<span class="sep" aria-hidden="true">·</span>032-724-8444</p>
+      <p class="foot-sub">정은선 대표공인중개사 · 검단·계양 아파트 매매·전세·분양권</p>
+    </footer>
+  </div>
+</body>
+</html>
