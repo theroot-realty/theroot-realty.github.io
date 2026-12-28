@@ -10,12 +10,20 @@
  *
  * 페이지 구분: window.RUT_COMPLEX = 'lotte' | 'winners' | 'hoban'
  *   (lotte.html / winners.html / hoban.html 에서 지정)
+ *
+ * 타입(평형 묶음) 필터 행
+ *   - typeTabs : 현재 단지·거래유형에 실제로 있는 평형 묶음만 자동 생성 (전용면적 정수부 "84㎡", 상가는 10평 단위)
+ *   - 평형이 1종뿐이어도(예: 롯데 2단지 전부 84㎡) 매물이 1건 이상 있으면 칩 행을 숨기지 않고
+ *     '전체 54 · 84㎡ 54' 처럼 그대로 보여 준다. 매물 0건일 때만 숨긴다.
+ *   - 세부 타입(84A/84B…) 구분과 토글은 고객용 페이지에 두지 않는다.
+ *   - 목록 순서는 최신 등록순(스냅샷 원래 순서) 고정이다. 가격 정렬은 두지 않는다.
  */
 (function () {
   'use strict';
 
   var DATA_URL = 'data/listings.json';
   var DETAIL_URL = 'https://fin.land.naver.com/articles/{id}';
+  var PYEONG_M2 = 3.3058;
 
   var META = {
     lotte: {
@@ -54,7 +62,9 @@
 
   var base = [];               // 이 단지의 전체 매물 (최신 등록순)
   var snapshotStamp = '';      // 스냅샷 기준 시각 문자열
-  var state = { unit: 'all', deal: 'all' };
+  var state = { unit: 'all', deal: 'all', type: 'all' };
+  var currentTypeTabs = [];    // 현재 단지·거래유형 기준 타입 칩 목록
+  var resetTypeScroll = false; // 단지·거래유형·모드가 바뀌면 타입 칩 가로 스크롤을 맨 앞으로
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -80,6 +90,66 @@
   function detailUrl(item) {
     if (item.naverUrl) return item.naverUrl;
     return DETAIL_URL.replace('{id}', encodeURIComponent(item.naverArticleNo || item.id));
+  }
+
+  /* ---------- 면적 파싱 ---------- */
+
+  // areaText "111A㎡ (전용84.95A)" -> { jeon: 84.95, letter: 'A' }
+  // 전용면적 표기가 없으면 앞의 공급(계약)면적으로 대신한다.
+  function parseArea(item) {
+    var text = String(item.areaText || '');
+    var jeon = null;
+    var letter = '';
+    var m = /전용\s*([\d.]+)\s*([A-Za-z])?/.exec(text);
+    if (m) {
+      jeon = parseFloat(m[1]);
+      letter = m[2] ? m[2].toUpperCase() : '';
+    }
+    if (jeon === null || isNaN(jeon)) {
+      var m2 = /([\d.]+)/.exec(text);
+      jeon = m2 ? parseFloat(m2[1]) : (typeof item.area === 'number' ? item.area : null);
+      letter = '';
+    }
+    if (jeon === null || isNaN(jeon)) jeon = null;
+    return { jeon: jeon, letter: letter };
+  }
+
+  function isShopItem(item) {
+    return item.propertyType === '상가점포' || item.unit === 'shop';
+  }
+
+  // 타입 필터 칩 정보 (평형 묶음)
+  //   아파트·오피스텔 : 전용면적 정수부 기준 "84㎡"
+  //   상가            : 전용면적 10평 단위 "상가 10~20평"
+  function typeInfo(item) {
+    var a = parseArea(item);
+    if (isShopItem(item)) {
+      if (a.jeon === null) return { key: 'sother', label: '상가 면적 기타', order: 20000 };
+      var pyeong = a.jeon / PYEONG_M2;
+      var band = Math.floor((pyeong + 1e-9) / 10) * 10;
+      if (band <= 0) return { key: 's0', label: '상가 10평 이하', order: 10000 };
+      return { key: 's' + band, label: '상가 ' + band + '~' + (band + 10) + '평', order: 10000 + band };
+    }
+    if (a.jeon === null) return { key: 'gother', label: '면적 기타', order: 30000 };
+    var g = Math.floor(a.jeon + 1e-9);
+    return { key: 'g' + g, label: g + '㎡', order: g };
+  }
+
+  function buildTypeTabs(items) {
+    var map = {};
+    var list = [];
+    items.forEach(function (item) {
+      var info = typeInfo(item);
+      var t = map[info.key];
+      if (!t) {
+        t = { key: info.key, label: info.label, order: info.order, count: 0 };
+        map[info.key] = t;
+        list.push(t);
+      }
+      t.count++;
+    });
+    list.sort(function (a, b) { return a.order - b.order; });
+    return list;
   }
 
   /* ---------- 화면 그리기 ---------- */
@@ -147,6 +217,7 @@
           });
           if (!has) state.deal = 'all';
         }
+        resetTypeScroll = true;
         render();
       });
       wrap.appendChild(b);
@@ -175,10 +246,57 @@
       b.addEventListener('click', function () {
         if (state.deal === d.key) return;
         state.deal = d.key;
+        resetTypeScroll = true;
         render();
       });
       wrap.appendChild(b);
     });
+  }
+
+  function makeTypeTab(t) {
+    var b = make('button', 'type-tab');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', state.type === t.key ? 'true' : 'false');
+    b.setAttribute('aria-label', t.label + ' ' + t.count + '건');
+    b.appendChild(make('span', null, t.label));
+    b.appendChild(make('span', 'n', String(t.count)));
+    b.addEventListener('click', function () {
+      if (state.type === t.key) return;
+      state.type = t.key;
+      render();
+    });
+    return b;
+  }
+
+  function renderTypeTabs(pool) {
+    var wrap = $('typeTabs');
+    if (!wrap) return;
+    var prevScroll = wrap.scrollLeft;
+    wrap.innerHTML = '';
+
+    var tabs = buildTypeTabs(pool);
+    if (state.type !== 'all' && !tabs.some(function (t) { return t.key === state.type; })) {
+      state.type = 'all';
+      resetTypeScroll = true;
+    }
+    currentTypeTabs = tabs;
+
+    // 매물이 0건일 때만 칩 행을 숨긴다.
+    // 평형이 1종뿐이어도(예: 롯데 2단지 84㎡) '전체 54 · 84㎡ 54' 처럼 그대로 보여 준다.
+    if (tabs.length < 1) {
+      state.type = 'all';
+      wrap.hidden = true;
+      resetTypeScroll = false;
+      return;
+    }
+    wrap.hidden = false;
+
+    wrap.appendChild(makeTypeTab({ key: 'all', label: '전체', count: pool.length }));
+    tabs.forEach(function (t) { wrap.appendChild(makeTypeTab(t)); });
+
+    wrap.scrollLeft = resetTypeScroll ? 0 : prevScroll;
+    resetTypeScroll = false;
   }
 
   function renderCard(item) {
@@ -236,15 +354,6 @@
   }
 
   function render() {
-    renderUnitTabs();
-    renderDealTabs();
-
-    var list = $('list');
-    var stateBox = $('stateBox');
-    list.innerHTML = '';
-    stateBox.hidden = true;
-
-    // 아직 등록된 루트 매물이 없는 단지: 깔끔한 안내 + 하단 전화 버튼
     if (base.length === 0) {
       var nav = document.querySelector('.filters');
       if (nav) nav.style.display = 'none';
@@ -254,13 +363,40 @@
       return;
     }
 
-    var filtered = base.filter(function (l) {
+    var typePool = base.filter(function (l) {
       return (state.unit === 'all' || l.unit === state.unit) &&
              (state.deal === 'all' || l.deal === state.deal);
     });
+    renderTypeTabs(typePool);
+    renderUnitTabs();
+    renderDealTabs();
+
+    var list = $('list');
+    var stateBox = $('stateBox');
+    list.innerHTML = '';
+    stateBox.hidden = true;
+
+    var filtered = base.filter(function (l) {
+      return (state.unit === 'all' || l.unit === state.unit) &&
+             (state.deal === 'all' || l.deal === state.deal) &&
+             (state.type === 'all' || typeInfo(l).key === state.type);
+    });
+
+    var labelBits = [];
+    if (state.unit !== 'all') {
+      var u = META[KEY].units.filter(function (x) { return x.code === state.unit; })[0];
+      if (u) labelBits.push(u.label);
+    }
+    if (state.deal !== 'all') labelBits.push(state.deal);
+    if (state.type !== 'all') {
+      var tt = currentTypeTabs.filter(function (x) { return x.key === state.type; })[0];
+      if (tt) labelBits.push(tt.label);
+    }
 
     if (filtered.length === 0) {
       list.hidden = true;
+      $('listLabel').textContent = labelBits.length ? labelBits.join(' · ') + ' 매물' : '전체 매물';
+      $('listCountNum').textContent = '0건';
       showState('해당 조건의 매물이 없습니다.', '다른 단지나 거래유형을 선택해 보세요.');
       return;
     }
@@ -270,12 +406,6 @@
     filtered.forEach(function (item) { frag.appendChild(renderCard(item)); });
     list.appendChild(frag);
 
-    var labelBits = [];
-    if (state.unit !== 'all') {
-      var u = META[KEY].units.filter(function (x) { return x.code === state.unit; })[0];
-      if (u) labelBits.push(u.label);
-    }
-    if (state.deal !== 'all') labelBits.push(state.deal);
     $('listLabel').textContent = labelBits.length ? labelBits.join(' · ') + ' 매물' : '전체 매물';
     $('listCountNum').textContent = filtered.length + '건';
   }
