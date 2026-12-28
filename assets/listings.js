@@ -14,6 +14,8 @@
  * 타입(평형) 필터 행
  *   - typeTabs : 현재 단지·거래유형에 실제로 있는 평형만 자동 생성 (기본: 전용면적 큰 묶음 "84㎡",
  *                ?detail=1 또는 '세부 타입 보기'를 누르면 "84A" 세부 타입 모드, 상가는 10평 단위)
+ *   - 평형 묶음이 1종뿐이어도 그 안에 세부 타입이 2종 이상이면(예: 롯데 2단지 84A~84F)
+ *     자동으로 세부 타입 칩을 보여 준다. 진짜로 타입이 1종뿐일 때만 행을 숨긴다.
  *   - 목록 순서는 최신 등록순(스냅샷 원래 순서) 고정이다. 가격 정렬은 두지 않는다.
  */
 (function () {
@@ -138,11 +140,11 @@
     return { key: 'g' + g, label: g + '㎡', order: g };
   }
 
-  function buildTypeTabs(items) {
+  function buildTypeTabs(items, detail) {
     var map = {};
     var list = [];
     items.forEach(function (item) {
-      var info = typeInfo(item, state.detail);
+      var info = typeInfo(item, detail);
       var t = map[info.key];
       if (!t) {
         t = { key: info.key, label: info.label, order: info.order, count: 0 };
@@ -272,29 +274,43 @@
     return b;
   }
 
-  function renderTypeTabs() {
+  // 현재 조건(pool)에서 실제로 보여 줄 타입 칩과 모드를 정한다.
+  //   - '세부 타입 보기'(state.detail)면 세부 타입 칩
+  //   - 평형 묶음이 1종뿐이어도 세부 타입이 2종 이상이면 자동으로 세부 타입 칩
+  //     (이때는 토글 버튼을 숨긴다. 평형 묶음으로 바꿔도 같은 칩이 나오므로 헷갈리지 않게)
+  //   - 진짜로 타입이 1종뿐이면 호출 쪽에서 행을 숨긴다
+  function resolveTypeTabs(pool) {
+    var groupTabs = buildTypeTabs(pool, false);
+    var detailTabs = buildTypeTabs(pool, true);
+    var forceDetail = groupTabs.length < 2 && detailTabs.length >= 2;
+    var useDetail = state.detail || forceDetail;
+    return {
+      tabs: useDetail ? detailTabs : groupTabs,
+      detail: useDetail,
+      hideToggle: forceDetail
+    };
+  }
+
+  function renderTypeTabs(pool) {
     var wrap = $('typeTabs');
-    if (!wrap) return;
+    if (!wrap) return null;
     var prevScroll = wrap.scrollLeft;
     wrap.innerHTML = '';
 
-    var pool = base.filter(function (l) {
-      return (state.unit === 'all' || l.unit === state.unit) &&
-             (state.deal === 'all' || l.deal === state.deal);
-    });
-    var tabs = buildTypeTabs(pool);
+    var res = resolveTypeTabs(pool);
+    var tabs = res.tabs;
     if (state.type !== 'all' && !tabs.some(function (t) { return t.key === state.type; })) {
       state.type = 'all';
       resetTypeScroll = true;
     }
     currentTypeTabs = tabs;
 
-    // 평형이 하나뿐이면 '전체 5 / 84㎡ 5' 같은 중복 행은 숨기고 타입 선택도 풀어 둔다
+    // 진짜로 타입이 하나뿐이면 '전체 5 / 84㎡ 5' 같은 중복 행은 숨기고 타입 선택도 풀어 둔다
     if (tabs.length < 2) {
       state.type = 'all';
       wrap.hidden = true;
       resetTypeScroll = false;
-      return;
+      return res;
     }
     wrap.hidden = false;
 
@@ -303,11 +319,16 @@
 
     wrap.scrollLeft = resetTypeScroll ? 0 : prevScroll;
     resetTypeScroll = false;
+    return res;
   }
 
-  function renderModeToggle() {
+  function renderModeToggle(typeRes) {
     var btn = $('modeToggle');
     if (!btn) return;
+    if (typeRes && typeRes.hideToggle) {
+      btn.hidden = true;
+      return;
+    }
     btn.hidden = false;
     btn.setAttribute('aria-pressed', state.detail ? 'true' : 'false');
     var txt = $('modeToggleText');
@@ -403,10 +424,15 @@
       return;
     }
 
-    renderTypeTabs();
+    var typePool = base.filter(function (l) {
+      return (state.unit === 'all' || l.unit === state.unit) &&
+             (state.deal === 'all' || l.deal === state.deal);
+    });
+    var typeRes = renderTypeTabs(typePool);
     renderUnitTabs();
     renderDealTabs();
-    renderModeToggle();
+    renderModeToggle(typeRes);
+    var typeDetail = typeRes ? typeRes.detail : state.detail;
 
     var list = $('list');
     var stateBox = $('stateBox');
@@ -416,7 +442,7 @@
     var filtered = base.filter(function (l) {
       return (state.unit === 'all' || l.unit === state.unit) &&
              (state.deal === 'all' || l.deal === state.deal) &&
-             (state.type === 'all' || typeInfo(l, state.detail).key === state.type);
+             (state.type === 'all' || typeInfo(l, typeDetail).key === state.type);
     });
 
     var labelBits = [];
