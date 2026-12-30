@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-30T15:04:20+09:00",
+ "generatedAt": "2026-12-30T20:50:13+09:00",
  "source": "naver",
  "sourceLabel": "네이버부동산 통합검색(fin.land.naver.com) 단지 매물 목록 · 동일매물(묶음) 단위",
  "rules": {
@@ -28,10 +28,13 @@
     "appliesTo": [
      "hoban",
      "lotte1",
-     "lotte2"
+     "lotte2",
+     "pung1",
+     "pung2"
     ]
    }
-  ]
+  ],
+  "punggyeongNote": "풍경채(pung1·pung2)는 리치 우선 미적용 — 묶음 내 최신 확인일 1건. pung1 은 1단지 아파트(167438)와 오피스텔(167918)을 함께 담습니다(오피스텔 기사는 sourceComplexNo=167918)."
  },
  "exposure": {
   "guest": [
@@ -22303,16 +22306,648 @@
      "isOut": true
     }
    ]
+  },
+  {
+   "key": "pung1",
+   "complexNo": "167438",
+   "name": "제일풍경채계양위너스카이1단지",
+   "complexUrl": "https://fin.land.naver.com/complexes/167438",
+   "naverBundleCount": 26,
+   "naverArticleCount": 53,
+   "excludedOurBundles": 11,
+   "excludedOurBreakdown": {
+    "더루트만": 3,
+    "루트만": 2,
+    "둘다": 6
+   },
+   "richiApplied": false,
+   "richiTotalBundles": 0,
+   "richiExcludedBundles": 0,
+   "richiArticles": 0,
+   "listingCount": 15,
+   "selectedBy": {
+    "RICHI": 0,
+    "LATEST": 15
+   },
+   "tradeTypes": {
+    "매매": 13,
+    "월세": 2
+   },
+   "directions": {
+    "남서향": 7,
+    "남동향": 8
+   },
+   "confirmDateRange": "",
+   "brokerNameCount": 9,
+   "listings": [
+    {
+     "articleNo": "2671141664",
+     "dong": "104",
+     "floor": "14/29",
+     "supplyName": "81A",
+     "exclusiveName": "59.97A",
+     "exclusiveArea": 59.97,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 50000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-30",
+     "exposedDate": "",
+     "brokerName": "인천사랑공인중개사사무소",
+     "bundleCount": 2,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2671141664",
+     "isOut": true
+    },
+    {
+     "articleNo": "2670655886",
+     "dong": "105",
+     "floor": "33/35",
+     "supplyName": "104B",
+     "exclusiveName": "75.99B",
+     "exclusiveArea": 75.99,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 56000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억 6,000",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-28",
+     "exposedDate": "",
+     "brokerName": "인천사랑공인중개사사무소",
+     "bundleCount": 3,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2670655886",
+     "isOut": true
+    },
+    {
+     "articleNo": "2669512208",
+     "dong": "105",
+     "floor": "저/35",
+     "supplyName": "102A",
+     "exclusiveName": "75.99A",
+     "exclusiveArea": 75.99,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 56000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억 6,000",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-21",
+     "exposedDate": "",
+     "brokerName": "풍경채 공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2669512208",
+     "isOut": true
+    },
+    {
+     "articleNo": "2669375000",
+     "dong": "102",
+     "floor": "저/35",
+     "supplyName": "102A",
+     "exclusiveName": "75.99A",
+     "exclusiveArea": 75.99,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 55000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억 5,000",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-21",
+     "exposedDate": "",
+     "brokerName": "천사부동산공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2669375000",
+     "isOut": true
+    },
+    {
+     "articleNo": "2669512488",
+     "dong": "102",
+     "floor": "고/35",
+     "supplyName": "114C",
+     "exclusiveName": "84.44C",
+     "exclusiveArea": 84.44,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 66000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "6억 6,000",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-21",
+     "exposedDate": "",
+     "brokerName": "풍경채 공인중개사사무소",
+     "bundleCount": 3,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2669512488",
+     "isOut": true
+    },
+    {
+     "articleNo": "2669490923",
+     "dong": "101",
+     "floor": "중/35",
+     "supplyName": "104B",
+     "exclusiveName": "75.99B",
+     "exclusiveArea": 75.99,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 56000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억 6,000",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-21",
+     "exposedDate": "",
+     "brokerName": "인천사랑공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2669490923",
+     "isOut": true
+    },
+    {
+     "articleNo": "2668544134",
+     "dong": "103",
+     "floor": "고/35",
+     "supplyName": "102A",
+     "exclusiveName": "75.99A",
+     "exclusiveArea": 75.99,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 56000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억 6,000",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-17",
+     "exposedDate": "",
+     "brokerName": "홍익제일풍경채공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2668544134",
+     "isOut": true
+    },
+    {
+     "articleNo": "2667480389",
+     "dong": "103",
+     "floor": "5/35",
+     "supplyName": "102C",
+     "exclusiveName": "75.88C",
+     "exclusiveArea": 75.88,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 54900,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억 4,900",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-11",
+     "exposedDate": "",
+     "brokerName": "나그랑공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2667480389",
+     "isOut": true
+    },
+    {
+     "articleNo": "2667027534",
+     "dong": "101",
+     "floor": "8/35",
+     "supplyName": "113A",
+     "exclusiveName": "84.81A",
+     "exclusiveArea": 84.81,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 68000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "6억 8,000",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-09",
+     "exposedDate": "",
+     "brokerName": "금빛공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2667027534",
+     "isOut": true
+    },
+    {
+     "articleNo": "2668243903",
+     "dong": "103",
+     "floor": "고/35",
+     "supplyName": "102C",
+     "exclusiveName": "75.88C",
+     "exclusiveArea": 75.88,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 54000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억 4,000",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-15",
+     "exposedDate": "",
+     "brokerName": "인천사랑공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2668243903",
+     "isOut": true
+    },
+    {
+     "articleNo": "2666463920",
+     "dong": "104",
+     "floor": "16/29",
+     "supplyName": "102A",
+     "exclusiveName": "75.99A",
+     "exclusiveArea": 75.99,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 55500,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억 5,500",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-07",
+     "exposedDate": "",
+     "brokerName": "현대공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2666463920",
+     "isOut": true
+    },
+    {
+     "articleNo": "2667601328",
+     "dong": "201",
+     "floor": "30/35",
+     "supplyName": "176A",
+     "exclusiveName": "82.77A",
+     "exclusiveArea": 82.77,
+     "tradeType": "B2",
+     "tradeTypeLabel": "월세",
+     "price": {
+      "deal": 0,
+      "deposit": 3000,
+      "rent": 150
+     },
+     "priceText": "월세 3,000/150",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-12",
+     "exposedDate": "",
+     "brokerName": "천사부동산공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2667601328",
+     "isOut": true,
+     "unitKind": "오피스텔",
+     "sourceComplexNo": "167918"
+    },
+    {
+     "articleNo": "2668615141",
+     "dong": "201",
+     "floor": "중/35",
+     "supplyName": "177B",
+     "exclusiveName": "82.86B",
+     "exclusiveArea": 82.86,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 39000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "3억 9,000",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-17",
+     "exposedDate": "",
+     "brokerName": "풍경채 공인중개사사무소",
+     "bundleCount": 3,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2668615141",
+     "isOut": true,
+     "unitKind": "오피스텔",
+     "sourceComplexNo": "167918"
+    },
+    {
+     "articleNo": "2668514668",
+     "dong": "201",
+     "floor": "고/35",
+     "supplyName": "176A",
+     "exclusiveName": "82.77A",
+     "exclusiveArea": 82.77,
+     "tradeType": "B2",
+     "tradeTypeLabel": "월세",
+     "price": {
+      "deal": 0,
+      "deposit": 3000,
+      "rent": 150
+     },
+     "priceText": "월세 3,000/150",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-17",
+     "exposedDate": "",
+     "brokerName": "효성탑부동산공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2668514668",
+     "isOut": true,
+     "unitKind": "오피스텔",
+     "sourceComplexNo": "167918"
+    },
+    {
+     "articleNo": "2666002858",
+     "dong": "201",
+     "floor": "고/35",
+     "supplyName": "176A",
+     "exclusiveName": "82.77A",
+     "exclusiveArea": 82.77,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 39000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "3억 9,000",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-04",
+     "exposedDate": "",
+     "brokerName": "제일풍경채꿀공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2666002858",
+     "isOut": true,
+     "unitKind": "오피스텔",
+     "sourceComplexNo": "167918"
+    }
+   ],
+   "includesOfficetel": {
+    "complexNo": "167918",
+    "name": "제일풍경채계양위너스카이1단지(오피스텔)"
+   }
+  },
+  {
+   "key": "pung2",
+   "complexNo": "167439",
+   "name": "제일풍경채계양위너스카이2단지",
+   "complexUrl": "https://fin.land.naver.com/complexes/167439",
+   "naverBundleCount": 13,
+   "naverArticleCount": 55,
+   "excludedOurBundles": 6,
+   "excludedOurBreakdown": {
+    "더루트만": 0,
+    "루트만": 0,
+    "둘다": 6
+   },
+   "richiApplied": false,
+   "richiTotalBundles": 0,
+   "richiExcludedBundles": 0,
+   "richiArticles": 0,
+   "listingCount": 7,
+   "selectedBy": {
+    "RICHI": 0,
+    "LATEST": 7
+   },
+   "tradeTypes": {
+    "매매": 6,
+    "월세": 1
+   },
+   "directions": {
+    "남동향": 3,
+    "남서향": 4
+   },
+   "confirmDateRange": "",
+   "brokerNameCount": 6,
+   "listings": [
+    {
+     "articleNo": "2670512490",
+     "dong": "106",
+     "floor": "9/35",
+     "supplyName": "98A",
+     "exclusiveName": "75.99A",
+     "exclusiveArea": 75.99,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 56000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억 6,000",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-28",
+     "exposedDate": "",
+     "brokerName": "홍익제일풍경채공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2670512490",
+     "isOut": true
+    },
+    {
+     "articleNo": "2669937140",
+     "dong": "106",
+     "floor": "29/35",
+     "supplyName": "110C",
+     "exclusiveName": "84.44C",
+     "exclusiveArea": 84.44,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 65000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "6억 5,000",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-23",
+     "exposedDate": "",
+     "brokerName": "인천사랑공인중개사사무소",
+     "bundleCount": 4,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2669937140",
+     "isOut": true
+    },
+    {
+     "articleNo": "2670892737",
+     "dong": "109",
+     "floor": "저/35",
+     "supplyName": "111B",
+     "exclusiveName": "84.71B",
+     "exclusiveArea": 84.71,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 62500,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "6억 2,500",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-29",
+     "exposedDate": "",
+     "brokerName": "인천사랑공인중개사사무소",
+     "bundleCount": 2,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2670892737",
+     "isOut": true
+    },
+    {
+     "articleNo": "2669456724",
+     "dong": "109",
+     "floor": "고/35",
+     "supplyName": "111B",
+     "exclusiveName": "84.71B",
+     "exclusiveArea": 84.71,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 65500,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "6억 5,500",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-21",
+     "exposedDate": "",
+     "brokerName": "사랑공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2669456724",
+     "isOut": true
+    },
+    {
+     "articleNo": "2666493459",
+     "dong": "107",
+     "floor": "7/35",
+     "supplyName": "111B",
+     "exclusiveName": "84.71B",
+     "exclusiveArea": 84.71,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 63000,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "6억 3,000",
+     "direction": "ES",
+     "directionLabel": "남동향",
+     "confirmedDate": "2026-12-07",
+     "exposedDate": "",
+     "brokerName": "사랑부동산공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2666493459",
+     "isOut": true
+    },
+    {
+     "articleNo": "2668287526",
+     "dong": "109",
+     "floor": "중/35",
+     "supplyName": "109A",
+     "exclusiveName": "84.81A",
+     "exclusiveArea": 84.81,
+     "tradeType": "A1",
+     "tradeTypeLabel": "매매",
+     "price": {
+      "deal": 59500,
+      "deposit": 0,
+      "rent": 0
+     },
+     "priceText": "5억 9,500",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-15",
+     "exposedDate": "",
+     "brokerName": "노다지(032-547-1199)공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2668287526",
+     "isOut": true
+    },
+    {
+     "articleNo": "2667838572",
+     "dong": "109",
+     "floor": "30/35",
+     "supplyName": "110C",
+     "exclusiveName": "84.44C",
+     "exclusiveArea": 84.44,
+     "tradeType": "B2",
+     "tradeTypeLabel": "월세",
+     "price": {
+      "deal": 0,
+      "deposit": 3000,
+      "rent": 200
+     },
+     "priceText": "월세 3,000/200",
+     "direction": "WS",
+     "directionLabel": "남서향",
+     "confirmedDate": "2026-12-14",
+     "exposedDate": "",
+     "brokerName": "천사부동산공인중개사사무소",
+     "bundleCount": 1,
+     "selectedBy": "LATEST",
+     "naverUrl": "https://fin.land.naver.com/articles/2667838572",
+     "isOut": true
+    }
+   ]
   }
  ],
  "totals": {
-  "naverBundleCount": 1106,
-  "naverArticleCount": 4789,
-  "excludedOurBundles": 221,
-  "outListingCount": 885,
+  "naverBundleCount": 1145,
+  "naverArticleCount": 4897,
+  "excludedOurBundles": 238,
+  "outListingCount": 907,
   "selectedBy": {
    "RICHI": 226,
-   "LATEST": 659
+   "LATEST": 681
   }
  }
 }
